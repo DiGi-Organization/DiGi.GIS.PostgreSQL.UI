@@ -26,8 +26,13 @@
 		<!-- Server GC (DiGi-Organization/DiGi.GIS.PostgreSQL#170): the background tasks convert in parallel and allocate
 		     heavily per item, and under the workstation GC the workers queue on one heap - the open building import
 		     converted 1.35x faster on 16 workers than on one, 7.4x under server GC (wiki Benchmark.md). Since .NET 9 the
-		     server GC adapts its heap count to the load (DATAS), so an idle tray does not hold one heap per core. -->
-		<ServerGarbageCollection>true</ServerGarbageCollection>
+		     server GC adapts its heap count to the load (DATAS), so an idle tray does not hold one heap per core.
+		     DISABLED 2026-12-01: three coreclr FailFast crashes (0xc0000005 / exit 0x80131506) killed the tray during
+		     the issue-53 degree-10 backfill (09:21, 18:08, 20:41; WER buckets 2231067756166223455,
+		     1784407018676670426, 1769918424930183810) - the signature matches dotnet/runtime#122528 (Server GC +
+		     heavy multithreaded allocation; reporter's fix was Server GC off). Re-enable only with a dump confirming
+		     another root cause, or after a runtime fix ships. -->
+		<ServerGarbageCollection>false</ServerGarbageCollection>
 	</PropertyGroup>
 
 	<ItemGroup>
