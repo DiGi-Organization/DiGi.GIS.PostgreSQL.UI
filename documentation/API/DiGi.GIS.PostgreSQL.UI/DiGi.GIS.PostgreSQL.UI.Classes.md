@@ -2689,7 +2689,7 @@ A cancellation token that can be used to cancel the operation\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task representing the asynchronous operation\. Returns true when every county part in scope was processed without error; otherwise, false\.
+A task representing the asynchronous operation\. Returns true when every county part in scope was processed without error\. A refused run or a failed county part is thrown as a [DiGi\.Core\.Classes\.BackgroundTaskFailureException](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtaskfailureexception 'DiGi\.Core\.Classes\.BackgroundTaskFailureException') naming the reason, rather than returned as false\.
 
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLOrtoDatasAcquisitionUpdateTask'></a>
 
@@ -2751,7 +2751,7 @@ A cancellation token that can be used to cancel the operation\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task representing the asynchronous operation\. Returns true when every county part was walked; otherwise, false\.
+A task representing the asynchronous operation\. Returns true when every county part was walked to its end; otherwise, false \- also when only parts listed in [DiGi\.GIS\.PostgreSQL\.Classes\.OrtoDatasAcquisitionUpdateResult\.FailedCountyIds](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.ortodatasacquisitionupdateresult.failedcountyids 'DiGi\.GIS\.PostgreSQL\.Classes\.OrtoDatasAcquisitionUpdateResult\.FailedCountyIds') stopped early, in which case the totals of the run are still set\.
 
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLOrtoSheetUpdateTask'></a>
 
@@ -3621,7 +3621,7 @@ A cancellation token that can be used to cancel the operation\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task representing the asynchronous operation\. Returns true when every county part in scope was processed without error; otherwise, false\.
+A task representing the asynchronous operation\. Returns true when every county part in scope was processed without error\. A refused run or a failed county part is thrown as a [DiGi\.Core\.Classes\.BackgroundTaskFailureException](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtaskfailureexception 'DiGi\.Core\.Classes\.BackgroundTaskFailureException') naming the reason, rather than returned as false\.
 
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.UIYearBuiltDatasFromFilePostTask'></a>
 
@@ -4071,7 +4071,7 @@ A cancellation token that can be used to cancel the operation\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task representing the asynchronous operation\. Returns true when every county part in scope was processed without error; otherwise, false\.
+A task representing the asynchronous operation\. Returns true when every county part in scope was processed without error\. A refused run or a failed county part is thrown as a [DiGi\.Core\.Classes\.BackgroundTaskFailureException](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtaskfailureexception 'DiGi\.Core\.Classes\.BackgroundTaskFailureException') naming the reason, rather than returned as false\.
 
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.WebAPIBuildingSolarRadiationSolveTask.PostOptions(int)'></a>
 
