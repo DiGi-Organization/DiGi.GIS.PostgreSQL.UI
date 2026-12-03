@@ -17,6 +17,7 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="26" />
             <RowDefinition Height="33" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <controls:TextBoxControl x:Name="TextBoxControl_GridSize" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Text="Grid size - has to match the spacing already stored, shown per county below" Value="" />
@@ -35,9 +36,6 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <!-- Shown only while the densities are being read (Coding - WPF Deferred Loading.md). -->
-            <ProgressBar x:Name="ProgressBar_Density" Grid.Column="0" IsIndeterminate="True" Width="150" Height="14" Margin="10,0,10,0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed" ToolTip="Reading terrain point densities" />
-
             <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,5,5,5">
                 <Button x:Name="Button_ImportSettings" Content="Import settings..." Width="110" Height="23" Click="Button_ImportSettings_Click" ToolTip="Fills the window from a settings file written by Export settings. Nothing runs until OK" />
                 <Button x:Name="Button_ExportSettings" Content="Export settings..." Width="110" Height="23" Margin="8,0,0,0" Click="Button_ExportSettings_Click" ToolTip="Writes what the window holds now - the grid size, the county selection - to a settings file" />
@@ -48,5 +46,9 @@
                 <Button x:Name="Button_Cancel" Content="Cancel" Width="70" Height="23" Margin="5,0,5,0" IsCancel="True" Click="Button_Cancel_Click" />
             </StackPanel>
         </Grid>
+
+        <!-- Shown only while the densities are being read (Coding - WPF Deferred Loading.md). Its own row below the footer,
+             never a footer cell: column 0 there holds the Import/Export buttons and the two would overlap. -->
+        <ProgressBar x:Name="ProgressBar_Density" Grid.Row="5" IsIndeterminate="True" Height="14" Margin="10,0,10,8" HorizontalAlignment="Stretch" VerticalAlignment="Center" Visibility="Collapsed" ToolTip="Reading terrain point densities" />
     </Grid>
 </Window>
