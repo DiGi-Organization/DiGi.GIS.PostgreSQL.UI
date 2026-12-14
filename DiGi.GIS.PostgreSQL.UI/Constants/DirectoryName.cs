@@ -17,6 +17,12 @@ namespace DiGi.GIS.PostgreSQL.UI.Constants
         public const string Extensions = "extensions";
 
         /// <summary>
+        /// Gets the folder, relative to the local application data folder of the Windows user, that holds what this application remembers per user between runs, such as <see cref="FileName.UserSignInFile"/>.
+        /// </summary>
+        /// <remarks>Not beside the executable: a deployment replaces that folder and every user of the machine shares it, while a remembered email belongs to one Windows user.</remarks>
+        public const string LocalApplicationData = @"DiGi\DiGi.GIS.PostgreSQL.UI";
+
+        /// <summary>
         /// Gets the name of the folder under <see cref="Extensions"/> that the headless Year Built prediction runner is deployed into.
         /// </summary>
         /// <remarks>Assembled by <c>DiGi.Maintenance/Scripts/Deploy.ps1</c> when <c>IncludeYearBuiltPredictionExtension</c> is set, into this application's own build output, so that the deployment carries it as part of this application rather than as a folder of its own. A machine that will never score a building is deployed without it and simply does not offer the task.</remarks>

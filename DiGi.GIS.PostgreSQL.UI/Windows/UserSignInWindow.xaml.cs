@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Input;
 
 namespace DiGi.GIS.PostgreSQL.UI.Windows
 {
@@ -6,6 +7,7 @@ namespace DiGi.GIS.PostgreSQL.UI.Windows
     /// Interaction logic for UserSignInWindow.xaml
     /// <para>Asks for the email and password of the user a task writes through the GIS Web API as (DiGi.GIS.PostgreSQL.UI#48). The window only collects them: the task signs in with them on its own thread (<see cref="Query.UserTokenStringAsync"/>), because a request must not block the user interface thread.</para>
     /// <para>Like <see cref="PostgreSQLUserCreateOptionsWindow"/>, it carries no options object: the password reaches it as text, and an options instance would keep that text alive on the task for the life of the process. The task reads the values, signs in and lets the window go within one run.</para>
+    /// <para>The task opens it with the email of the last successful sign-in (<see cref="Query.LastUserEmail"/>), and the window opens with the keyboard focus where typing starts: in the password box when the email is filled in, otherwise in the email box.</para>
     /// </summary>
     public partial class UserSignInWindow : Window
     {
@@ -16,9 +18,12 @@ namespace DiGi.GIS.PostgreSQL.UI.Windows
         /// <summary>
         /// Initializes a new instance of the <see cref="UserSignInWindow"/> class.
         /// </summary>
-        public UserSignInWindow()
+        /// <param name="email">The email the window opens with - the last one signed in with (<see cref="Query.LastUserEmail"/>) - or null to open with an empty email box. It can still be changed before OK.</param>
+        public UserSignInWindow(string? email = null)
         {
             InitializeComponent();
+
+            TextBoxControl_Email.Value = email;
         }
 
         /// <summary>
@@ -47,6 +52,19 @@ namespace DiGi.GIS.PostgreSQL.UI.Windows
         {
             DialogResult = false;
             Close();
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            // The text box is inside TextBoxControl, so it is reached through keyboard navigation rather than by name.
+            if (string.IsNullOrWhiteSpace(TextBoxControl_Email.Value))
+            {
+                TextBoxControl_Email.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+            }
+            else
+            {
+                PasswordBox_Password.Focus();
+            }
         }
 
         private void Button_OK_Click(object sender, RoutedEventArgs e)

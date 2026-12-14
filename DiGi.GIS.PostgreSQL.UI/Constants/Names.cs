@@ -15,5 +15,16 @@ namespace DiGi.GIS.PostgreSQL.UI.Constants
             /// </summary>
             public const string Key = "Key";
         }
+
+        /// <summary>
+        /// Provides constant key names for the <see cref="FileName.UserSignInFile"/> settings.
+        /// </summary>
+        public static class UserSignInFile
+        {
+            /// <summary>
+            /// Gets the configuration key name for the email of the last successful sign-in.
+            /// </summary>
+            public const string Email = "Email";
+        }
     }
 }

@@ -12,7 +12,7 @@ namespace DiGi.GIS.PostgreSQL.UI.Classes
 {
     /// <summary>
     /// A solar radiation solve run on this machine through the GIS Web API and scoped from the user interface (DiGi.GIS.PostgreSQL.UI#48): the county parts, radii, ceilings, tile, batch and timeout settings are asked for through the same <see cref="PostgreSQLBuildingSolarRadiationSolveOptionsWindow"/> the server row uses, then a user signs in through <see cref="UserSignInWindow"/>, and only then is the run handed to <see cref="WebAPIBuildingSolarRadiationSolveTask"/>.
-    /// <para>The password goes from the window straight into one sign-in request on this thread and is not kept; the token lives on the task for the run and is renewed by it. A refused sign-in ends the run with nothing solved.</para>
+    /// <para>The password goes from the window straight into one sign-in request on this thread and is not kept; the token lives on the task for the run and is renewed by it. A refused sign-in ends the run with nothing solved. The email of a successful sign-in is remembered for this Windows user (<see cref="Modify.WriteLastUserEmail"/>) and fills the window of the next run (<see cref="Query.LastUserEmail"/>).</para>
     /// </summary>
     public class UIWebAPIBuildingSolarRadiationSolveTask : WebAPIBuildingSolarRadiationSolveTask, IGISPostgreSQLUIObject
     {
@@ -46,6 +46,9 @@ namespace DiGi.GIS.PostgreSQL.UI.Classes
                 return false;
             }
 
+            // A small local file, read on this thread rather than inside the dispatcher callback.
+            string? email_Last = Query.LastUserEmail();
+
             PostgreSQLBuildingSolarRadiationSolveOptions? postgreSQLBuildingSolarRadiationSolveOptions = null;
             string? email = null;
             string? password = null;
@@ -58,7 +61,7 @@ namespace DiGi.GIS.PostgreSQL.UI.Classes
                     return;
                 }
 
-                UserSignInWindow userSignInWindow = new();
+                UserSignInWindow userSignInWindow = new(email_Last);
                 if (userSignInWindow.ShowDialog() is not bool dialogResult_SignIn || !dialogResult_SignIn)
                 {
                     return;
@@ -83,6 +86,9 @@ namespace DiGi.GIS.PostgreSQL.UI.Classes
                 Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Error, "{Type}: sign-in was refused or could not be completed - nothing was solved", nameof(UIWebAPIBuildingSolarRadiationSolveTask));
                 return false;
             }
+
+            // Remembered only once the sign-in succeeded, so a mistyped email never replaces one that works.
+            Modify.WriteLastUserEmail(email);
 
             PostgreSQLBuildingSolarRadiationSolveOptions = postgreSQLBuildingSolarRadiationSolveOptions;
             TokenString = tokenString;

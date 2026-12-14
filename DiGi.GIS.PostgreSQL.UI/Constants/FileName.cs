@@ -11,6 +11,11 @@ namespace DiGi.GIS.PostgreSQL.UI.Constants
         public const string GISWebAPIClientConfigurationFile = "GIS_WebAPI_Client.conf";
 
         /// <summary>
+        /// Gets the file name of the per-user file that remembers the email of the last successful sign-in, in <see cref="DirectoryName.LocalApplicationData"/> (<see cref="Query.UserSignInFilePath"/>). It never holds a password.
+        /// </summary>
+        public const string UserSignInFile = "UserSignIn.conf";
+
+        /// <summary>
         /// Gets the file name of the headless Year Built prediction runner.
         /// </summary>
         /// <remarks>The pipeline itself is not hosted in this application - it carries the machine learning closure, which is about a gigabyte of native libraries against an application that publishes self-contained and single-file. The run is handed to this executable instead, and <see cref="Query.YearBuiltPredictionConsoleAppPath"/> is what finds it.</remarks>

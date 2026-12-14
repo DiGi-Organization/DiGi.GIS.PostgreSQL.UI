@@ -8,6 +8,7 @@
         Title="Sign in" Height="250" Width="460" MinHeight="230" MinWidth="380"
         WindowStartupLocation="CenterScreen"
         WindowStyle="SingleBorderWindow"
+        Loaded="Window_Loaded"
         Icon="pack://application:,,,/DiGi.GIS.PostgreSQL.UI;component/Resources/DiGi.GIS.ico">
     <Grid Margin="5,5,5,5">
         <Grid.RowDefinitions>
