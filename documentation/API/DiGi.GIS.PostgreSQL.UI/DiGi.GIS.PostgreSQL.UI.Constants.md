@@ -73,6 +73,22 @@ public const string Extensions = "extensions";
 ### Remarks
 Not the same convention as `DiGi.WebAPI.WindowsService`'s `extensions` folder, which holds plugin assemblies loaded into the host process through an `AssemblyLoadContext`\. Nothing under this one is loaded into this application at all \- each subfolder is a self contained executable started as its own process, with its own dependency closure and its own configuration files\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.DirectoryName.LocalApplicationData'></a>
+
+## DirectoryName\.LocalApplicationData Field
+
+Gets the folder, relative to the local application data folder of the Windows user, that holds what this application remembers per user between runs, such as [UserSignInFile](DiGi.GIS.PostgreSQL.UI.Constants.md#DiGi.GIS.PostgreSQL.UI.Constants.FileName.UserSignInFile 'DiGi\.GIS\.PostgreSQL\.UI\.Constants\.FileName\.UserSignInFile')\.
+
+```csharp
+public const string LocalApplicationData = "DiGi\DiGi.GIS.PostgreSQL.UI";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+### Remarks
+Not beside the executable: a deployment replaces that folder and every user of the machine shares it, while a remembered email belongs to one Windows user\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Constants.DirectoryName.PredictionImages'></a>
 
 ## DirectoryName\.PredictionImages Field
@@ -196,6 +212,19 @@ public const string Model = "model.pt";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.FileName.UserSignInFile'></a>
+
+## FileName\.UserSignInFile Field
+
+Gets the file name of the per\-user file that remembers the email of the last successful sign\-in, in [LocalApplicationData](DiGi.GIS.PostgreSQL.UI.Constants.md#DiGi.GIS.PostgreSQL.UI.Constants.DirectoryName.LocalApplicationData 'DiGi\.GIS\.PostgreSQL\.UI\.Constants\.DirectoryName\.LocalApplicationData') \([UserSignInFilePath\(\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.UserSignInFilePath() 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.UserSignInFilePath\(\)')\)\. It never holds a password\.
+
+```csharp
+public const string UserSignInFile = "UserSignIn.conf";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.GIS.PostgreSQL.UI.Constants.FileName.YearBuiltPredictionConsoleApp'></a>
 
 ## FileName\.YearBuiltPredictionConsoleApp Field
@@ -277,6 +306,32 @@ Gets the configuration key name for the API authorization key\.
 
 ```csharp
 public const string Key = "Key";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.Names.UserSignInFile'></a>
+
+## Names\.UserSignInFile Class
+
+Provides constant key names for the [UserSignInFile](DiGi.GIS.PostgreSQL.UI.Constants.md#DiGi.GIS.PostgreSQL.UI.Constants.FileName.UserSignInFile 'DiGi\.GIS\.PostgreSQL\.UI\.Constants\.FileName\.UserSignInFile') settings\.
+
+```csharp
+public static class Names.UserSignInFile
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → UserSignInFile
+### Fields
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.Names.UserSignInFile.Email'></a>
+
+## Names\.UserSignInFile\.Email Field
+
+Gets the configuration key name for the email of the last successful sign\-in\.
+
+```csharp
+public const string Email = "Email";
 ```
 
 #### Field Value

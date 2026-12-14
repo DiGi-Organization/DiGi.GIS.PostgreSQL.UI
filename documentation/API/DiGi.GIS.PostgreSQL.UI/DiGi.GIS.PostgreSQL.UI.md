@@ -216,6 +216,46 @@ Whether the run continues an interrupted one; a resume's own file is named after
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The path of the written file, or null when a training run's file already exists or no free name was found\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Modify'></a>
+
+## Modify Class
+
+```csharp
+public static class Modify
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Modify
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Modify.WriteLastUserEmail(string,string)'></a>
+
+## Modify\.WriteLastUserEmail\(string, string\) Method
+
+Remembers the email of a successful sign\-in for this Windows user, so that the next [UserSignInWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.UserSignInWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.UserSignInWindow') opens with it filled in \([LastUserEmail\(string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.LastUserEmail(string) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.LastUserEmail\(string\)')\)\. Only the email is written \- never a password or a token\.
+
+Called after the sign-in succeeded rather than when the dialog was closed, so a mistyped email never replaces one that works. Remembering is a convenience: a file that cannot be written is logged as a warning and the run goes on.
+
+```csharp
+public static bool WriteLastUserEmail(string? email, string? path=null);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Modify.WriteLastUserEmail(string,string).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The email to remember\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Modify.WriteLastUserEmail(string,string).path'></a>
+
+`path` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file to write, or null for [UserSignInFilePath\(\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.UserSignInFilePath() 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.UserSignInFilePath\(\)')\. Its folder is created when missing\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the email was written; false when it is blank, there is no file to write to or the write failed\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Query'></a>
 
 ## Query Class
@@ -588,6 +628,29 @@ A cancellation token that can be used to cancel the request\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task whose result is \(true, body\) for a 2xx answer with a body, \(true, null\) for 404, 204 or an empty body, and \(false, null\) for any other answer or a transport failure\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.LastUserEmail(string)'></a>
+
+## Query\.LastUserEmail\(string\) Method
+
+Returns the email of the last successful sign\-in of this Windows user, which [UserSignInWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.UserSignInWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.UserSignInWindow') is opened with so that only the password has to be typed\.
+
+Remembering is a convenience: a file that is missing, unreadable or holds no email gives null, and the window then asks for the email as before.
+
+```csharp
+public static string? LastUserEmail(string? path=null);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.LastUserEmail(string).path'></a>
+
+`path` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file to read, or null for [UserSignInFilePath\(\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.UserSignInFilePath() 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.UserSignInFilePath\(\)')\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The remembered email, trimmed, or null when there is none\.
 
 <a name='DiGi.GIS.PostgreSQL.UI.Query.OpenBuildingFileFilter(string)'></a>
 
@@ -1112,6 +1175,22 @@ The reason the text is refused, or null when it is accepted\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the text is empty or a usable buffer\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.UserSignInFilePath()'></a>
+
+## Query\.UserSignInFilePath\(\) Method
+
+Returns the path of the per\-user file that remembers the email of the last successful sign\-in: [UserSignInFile](DiGi.GIS.PostgreSQL.UI.Constants.md#DiGi.GIS.PostgreSQL.UI.Constants.FileName.UserSignInFile 'DiGi\.GIS\.PostgreSQL\.UI\.Constants\.FileName\.UserSignInFile') in [LocalApplicationData](DiGi.GIS.PostgreSQL.UI.Constants.md#DiGi.GIS.PostgreSQL.UI.Constants.DirectoryName.LocalApplicationData 'DiGi\.GIS\.PostgreSQL\.UI\.Constants\.DirectoryName\.LocalApplicationData') under the local application data folder of the Windows user\.
+
+The file is read by [LastUserEmail\(string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.LastUserEmail(string) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.LastUserEmail\(string\)') and written by [WriteLastUserEmail\(string, string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Modify.WriteLastUserEmail(string,string) 'DiGi\.GIS\.PostgreSQL\.UI\.Modify\.WriteLastUserEmail\(string, string\)'); whether it exists is not checked here.
+
+```csharp
+public static string? UserSignInFilePath();
+```
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The path of the file, or null when the Windows user has no local application data folder\.
 
 <a name='DiGi.GIS.PostgreSQL.UI.Query.UserTokenStringAsync(thisDiGi.GIS.WebAPI.Classes.GISWebAPIManager,string,string,System.Threading.CancellationToken)'></a>
 

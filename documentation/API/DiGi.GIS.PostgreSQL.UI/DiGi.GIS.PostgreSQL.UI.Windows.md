@@ -3291,6 +3291,8 @@ Asks for the email and password of the user a task writes through the GIS Web AP
 
 Like [PostgreSQLUserCreateOptionsWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserCreateOptionsWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserCreateOptionsWindow'), it carries no options object: the password reaches it as text, and an options instance would keep that text alive on the task for the life of the process. The task reads the values, signs in and lets the window go within one run.
 
+The task opens it with the email of the last successful sign-in ([LastUserEmail\(string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.LastUserEmail(string) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.LastUserEmail\(string\)')), and the window opens with the keyboard focus where typing starts: in the password box when the email is filled in, otherwise in the email box.
+
 ```csharp
 public class UserSignInWindow : System.Windows.Window, System.Windows.Markup.IComponentConnector
 ```
@@ -3300,15 +3302,22 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [System\.Windows\.Markup\.IComponentConnector](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector 'System\.Windows\.Markup\.IComponentConnector')
 ### Constructors
 
-<a name='DiGi.GIS.PostgreSQL.UI.Windows.UserSignInWindow.UserSignInWindow()'></a>
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.UserSignInWindow.UserSignInWindow(string)'></a>
 
-## UserSignInWindow\(\) Constructor
+## UserSignInWindow\(string\) Constructor
 
 Initializes a new instance of the [UserSignInWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.UserSignInWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.UserSignInWindow') class\.
 
 ```csharp
-public UserSignInWindow();
+public UserSignInWindow(string? email=null);
 ```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.UserSignInWindow.UserSignInWindow(string).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The email the window opens with \- the last one signed in with \([LastUserEmail\(string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.LastUserEmail(string) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.LastUserEmail\(string\)')\) \- or null to open with an empty email box\. It can still be changed before OK\.
 ### Properties
 
 <a name='DiGi.GIS.PostgreSQL.UI.Windows.UserSignInWindow.Email'></a>
