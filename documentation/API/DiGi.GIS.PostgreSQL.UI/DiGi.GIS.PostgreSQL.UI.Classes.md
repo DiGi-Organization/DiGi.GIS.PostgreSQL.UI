@@ -3275,6 +3275,64 @@ A cancellation token that can be used to cancel the operation\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task representing the asynchronous operation\. Returns true if the update was successful; otherwise, false\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask'></a>
+
+## UIPostgreSQLUserAssistantAccessTask Class
+
+Sets which AI models the DiGi assistants may answer each account with, asking for it through [PostgreSQLUserAssistantAccessWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantAccessWindow') each time the task is started\.
+
+Every account is Off until it is set here; only an owner starts with every model. Each change is logged with the account, the old value and the new one, and a change counts from the account's next request, because the value is read without a cache.
+
+A cancelled dialog ends the run as canceled and changes nothing.
+
+```csharp
+public class UIPostgreSQLUserAssistantAccessTask : DiGi.Core.Classes.CancelableBackgroundTask, DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → UIPostgreSQLUserAssistantAccessTask
+
+Implements [IGISPostgreSQLUIObject](DiGi.GIS.PostgreSQL.UI.Interfaces.md#DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces\.IGISPostgreSQLUIObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask.UIPostgreSQLUserAssistantAccessTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter)'></a>
+
+## UIPostgreSQLUserAssistantAccessTask\(UserPostgreSQLConverter\) Constructor
+
+Initializes a new instance of the [UIPostgreSQLUserAssistantAccessTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserAssistantAccessTask') class\.
+
+```csharp
+public UIPostgreSQLUserAssistantAccessTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter userPostgreSQLConverter);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask.UIPostgreSQLUserAssistantAccessTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter).userPostgreSQLConverter'></a>
+
+`userPostgreSQLConverter` [DiGi\.User\.PostgreSQL\.Classes\.UserPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.user.postgresql.classes.userpostgresqlconverter 'DiGi\.User\.PostgreSQL\.Classes\.UserPostgreSQLConverter')
+
+The converter addressing the user database\.
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask.ExecuteAsync(System.Threading.CancellationToken)'></a>
+
+## UIPostgreSQLUserAssistantAccessTask\.ExecuteAsync\(CancellationToken\) Method
+
+When overridden in a derived class, defines the work to be executed with a cancellation token\.
+
+```csharp
+protected override System.Threading.Tasks.Task<bool> ExecuteAsync(System.Threading.CancellationToken token);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask.ExecuteAsync(System.Threading.CancellationToken).token'></a>
+
+`token` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to observe\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True if the task succeeded; otherwise, false\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserCreateTask'></a>
 
 ## UIPostgreSQLUserCreateTask Class

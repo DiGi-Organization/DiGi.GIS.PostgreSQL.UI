@@ -3166,6 +3166,69 @@ The reason nothing was read, or null when exactly one setting was\.
 [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLUpdateOccupancyOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlupdateoccupancyoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLUpdateOccupancyOptions')  
 The setting the file holds, or null when it holds none\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow'></a>
+
+## PostgreSQLUserAssistantAccessWindow Class
+
+Interaction logic for PostgreSQLUserAssistantAccessWindow\.xaml
+
+Shows every account with the AI models the assistants may answer it with, and lets the operator change them. It writes nothing itself: the task that opened it reads [Changes](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow.Changes 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantAccessWindow\.Changes') after OK.
+
+It has no Import and Export of settings: the values belong to the accounts of one database, not to a run that could be repeated elsewhere.
+
+```csharp
+public class PostgreSQLUserAssistantAccessWindow : System.Windows.Window, System.Windows.Markup.IComponentConnector
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Windows\.Threading\.DispatcherObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcherobject 'System\.Windows\.Threading\.DispatcherObject') → [System\.Windows\.DependencyObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.dependencyobject 'System\.Windows\.DependencyObject') → [System\.Windows\.Media\.Visual](https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.visual 'System\.Windows\.Media\.Visual') → [System\.Windows\.UIElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.uielement 'System\.Windows\.UIElement') → [System\.Windows\.FrameworkElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.frameworkelement 'System\.Windows\.FrameworkElement') → [System\.Windows\.Controls\.Control](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.control 'System\.Windows\.Controls\.Control') → [System\.Windows\.Controls\.ContentControl](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.contentcontrol 'System\.Windows\.Controls\.ContentControl') → [System\.Windows\.Window](https://learn.microsoft.com/en-us/dotnet/api/system.windows.window 'System\.Windows\.Window') → PostgreSQLUserAssistantAccessWindow
+
+Implements [System\.Windows\.Markup\.IComponentConnector](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector 'System\.Windows\.Markup\.IComponentConnector')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow.PostgreSQLUserAssistantAccessWindow(System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_string,DiGi.User.Enums.AssistantAccess__)'></a>
+
+## PostgreSQLUserAssistantAccessWindow\(IEnumerable\<KeyValuePair\<string,AssistantAccess\>\>\) Constructor
+
+Initializes a new instance of the [PostgreSQLUserAssistantAccessWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantAccessWindow') class\.
+
+```csharp
+public PostgreSQLUserAssistantAccessWindow(System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string,DiGi.User.Enums.AssistantAccess>>? assistantAccesses);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow.PostgreSQLUserAssistantAccessWindow(System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_string,DiGi.User.Enums.AssistantAccess__).assistantAccesses'></a>
+
+`assistantAccesses` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Collections\.Generic\.KeyValuePair&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[DiGi\.User\.Enums\.AssistantAccess](https://learn.microsoft.com/en-us/dotnet/api/digi.user.enums.assistantaccess 'DiGi\.User\.Enums\.AssistantAccess')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The emails of the accounts with their present access, in the order they are shown\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow.Changes'></a>
+
+## PostgreSQLUserAssistantAccessWindow\.Changes Property
+
+Gets the accounts whose selection differs from the access they were shown with, with the selected access\. Meaningful only after the dialog was closed with OK\.
+
+```csharp
+public System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string,DiGi.User.Enums.AssistantAccess>> Changes { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Collections\.Generic\.KeyValuePair&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[DiGi\.User\.Enums\.AssistantAccess](https://learn.microsoft.com/en-us/dotnet/api/digi.user.enums.assistantaccess 'DiGi\.User\.Enums\.AssistantAccess')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow.InitializeComponent()'></a>
+
+## PostgreSQLUserAssistantAccessWindow\.InitializeComponent\(\) Method
+
+InitializeComponent
+
+```csharp
+public void InitializeComponent();
+```
+
+Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
+
 <a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserCreateOptionsWindow'></a>
 
 ## PostgreSQLUserCreateOptionsWindow Class

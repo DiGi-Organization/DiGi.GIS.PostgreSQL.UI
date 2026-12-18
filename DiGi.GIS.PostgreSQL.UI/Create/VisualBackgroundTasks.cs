@@ -219,6 +219,7 @@ namespace DiGi.GIS.PostgreSQL.UI
                 if (userPostgreSQLConverter is not null && userPostgreSQLConverter.ConnectionData is not null)
                 {
                     result.Add(Visual(new UIPostgreSQLUserCreateTask(userPostgreSQLConverter), "Create user", "Creates a user in the user database and stores its password as a PBKDF2 derived key with its salt and iteration count. The email, the optional name, the password and the user level are asked for when the task is started"));
+                    result.Add(Visual(new UIPostgreSQLUserAssistantAccessTask(userPostgreSQLConverter), "Set assistant access", "Sets for every account whether the DiGi assistants answer it: Off, only with models the user connected, or also with the models the operator pays for. The accounts with their present setting are shown when the task is started; nothing changes until OK"));
                 }
             }
 

@@ -158,6 +158,23 @@ namespace DiGi.GIS.PostgreSQL.UI.Classes
 
             Serilog.Modify.Log("User {Email} created with level {UserLevel}", email, userLevel.Value);
 
+            // Every account starts without the assistant; only an owner starts with every model (DiGi.Node D112). A
+            // failure here leaves a usable user, so it is reported and the value can be set with its own task.
+            if (userLevel.Value >= UserLevel.Owner)
+            {
+                try
+                {
+                    if (!await userPostgreSQLConverter.SetAssistantAccessAsync(email, AssistantAccess.AllModels, cancellationToken: CancellationToken.None))
+                    {
+                        Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "The assistant of {Email} could not be switched on - set it with 'Set assistant access'", email);
+                    }
+                }
+                catch (Exception exception)
+                {
+                    Serilog.Modify.Log(exception, "The assistant of {Email} could not be switched on - set it with 'Set assistant access'", email);
+                }
+            }
+
             return true;
         }
     }
