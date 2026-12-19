@@ -47,6 +47,7 @@ Derived
 ↳ [UIPostgreSQLUpdateOccupancyTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUpdateOccupancyTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUpdateOccupancyTask')  
 ↳ [UIPostgreSQLUserAssistantAccessTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserAssistantAccessTask')  
 ↳ [UIPostgreSQLUserCreateTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserCreateTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserCreateTask')  
+↳ [UIPostgreSQLUserSharedDataWriterTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserSharedDataWriterTask')  
 ↳ [UIStatisticalDataCollectionsWriteTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIStatisticalDataCollectionsWriteTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIStatisticalDataCollectionsWriteTask')  
 ↳ [UIUpdateFromFilePostTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIUpdateFromFilePostTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIUpdateFromFilePostTask')  
 ↳ [UIWebAPIBuildingSolarRadiationSolveTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIWebAPIBuildingSolarRadiationSolveTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIWebAPIBuildingSolarRadiationSolveTask')  

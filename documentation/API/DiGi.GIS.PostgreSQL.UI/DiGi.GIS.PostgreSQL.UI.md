@@ -994,6 +994,89 @@ The positional values, in the order the template's property tokens appear\.
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The rendered text\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriter(string)'></a>
+
+## Query\.SharedDataWriter\(string\) Method
+
+Reads whether the signed\-in account may write shared data out of the body the `user/shareddatawriter` route of `DiGi.User.WebAPI` answered with\.
+
+Denies by default, the same rule the route answers with: a missing, blank or unparseable body, an object that carries no such value and a value that is not a boolean each answer false, so a body that cannot be understood is never read as a yes.
+
+```csharp
+public static bool SharedDataWriter(string? json);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriter(string).json'></a>
+
+`json` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The response body\. This value can be null\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the body says the account may write shared data; otherwise, false\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriterAsync(thisDiGi.GIS.WebAPI.Classes.GISWebAPIManager,string,System.Threading.CancellationToken)'></a>
+
+## Query\.SharedDataWriterAsync\(this GISWebAPIManager, string, CancellationToken\) Method
+
+Reads at the user Web API whether the signed\-in account may write shared data \(`DiGi.User.WebAPI``user/shareddatawriter`\), so a run can say so before it starts\.
+
+Denies by default: a blank token, a client that cannot be built, a refused or unanswered request and a body that does not say true each answer false - the caller must never be told an account may store when that could not be established, which is the rule the route itself answers with. Only a cancellation through [cancellationToken](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriterAsync(thisDiGi.GIS.WebAPI.Classes.GISWebAPIManager,string,System.Threading.CancellationToken).cancellationToken 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.SharedDataWriterAsync\(this DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIManager, string, System\.Threading\.CancellationToken\)\.cancellationToken') is rethrown.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> SharedDataWriterAsync(this DiGi.GIS.WebAPI.Classes.GISWebAPIManager? gISWebAPIManager, string? tokenString, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriterAsync(thisDiGi.GIS.WebAPI.Classes.GISWebAPIManager,string,System.Threading.CancellationToken).gISWebAPIManager'></a>
+
+`gISWebAPIManager` [DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIManager](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.webapi.classes.giswebapimanager 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIManager')
+
+The manager whose GIS client reaches the host the user Web API shares with it\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriterAsync(thisDiGi.GIS.WebAPI.Classes.GISWebAPIManager,string,System.Threading.CancellationToken).tokenString'></a>
+
+`tokenString` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The session token of the signed\-in account\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriterAsync(thisDiGi.GIS.WebAPI.Classes.GISWebAPIManager,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task whose result is true only when the route answered that the account may write shared data\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriterMessage(string)'></a>
+
+## Query\.SharedDataWriterMessage\(string\) Method
+
+Builds the statement a solar solve shows before it starts for an account that may not store its result in the shared table\.
+
+It is a statement, not a refusal: the run still computes and still shows its results, which are kept as a private workflow output for 90 days instead of being stored.
+
+It never reads as if a trusted writer were checked less: the switch says who may store, not that a result is right, so the spot check is named as applying to every stored result, whoever stored it.
+
+```csharp
+public static string SharedDataWriterMessage(string? email);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriterMessage(string).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The email of the signed\-in account\. A blank value is spoken of as this account rather than shown as an address\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The statement to show before the run starts\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Query.SolarContextDirectory(string)'></a>
 
 ## Query\.SolarContextDirectory\(string\) Method

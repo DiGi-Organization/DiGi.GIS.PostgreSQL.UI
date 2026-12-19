@@ -3344,6 +3344,71 @@ public void InitializeComponent();
 
 Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
 
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow'></a>
+
+## PostgreSQLUserSharedDataWriterWindow Class
+
+Interaction logic for PostgreSQLUserSharedDataWriterWindow\.xaml
+
+Shows every account with whether it may write shared data, and lets the operator change it. It writes nothing itself: the task that opened it reads [Changes](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow.Changes 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserSharedDataWriterWindow\.Changes') after OK.
+
+The value it shows is the one stored in the database, read when the task started - there is no local default to fall back on, so an account that was never set shows as off rather than as something the window made up.
+
+It has no Import and Export of settings: the values belong to the accounts of one database, not to a run that could be repeated elsewhere.
+
+```csharp
+public class PostgreSQLUserSharedDataWriterWindow : System.Windows.Window, System.Windows.Markup.IComponentConnector
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Windows\.Threading\.DispatcherObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcherobject 'System\.Windows\.Threading\.DispatcherObject') → [System\.Windows\.DependencyObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.dependencyobject 'System\.Windows\.DependencyObject') → [System\.Windows\.Media\.Visual](https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.visual 'System\.Windows\.Media\.Visual') → [System\.Windows\.UIElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.uielement 'System\.Windows\.UIElement') → [System\.Windows\.FrameworkElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.frameworkelement 'System\.Windows\.FrameworkElement') → [System\.Windows\.Controls\.Control](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.control 'System\.Windows\.Controls\.Control') → [System\.Windows\.Controls\.ContentControl](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.contentcontrol 'System\.Windows\.Controls\.ContentControl') → [System\.Windows\.Window](https://learn.microsoft.com/en-us/dotnet/api/system.windows.window 'System\.Windows\.Window') → PostgreSQLUserSharedDataWriterWindow
+
+Implements [System\.Windows\.Markup\.IComponentConnector](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector 'System\.Windows\.Markup\.IComponentConnector')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow.PostgreSQLUserSharedDataWriterWindow(System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_string,bool__)'></a>
+
+## PostgreSQLUserSharedDataWriterWindow\(IEnumerable\<KeyValuePair\<string,bool\>\>\) Constructor
+
+Initializes a new instance of the [PostgreSQLUserSharedDataWriterWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserSharedDataWriterWindow') class\.
+
+```csharp
+public PostgreSQLUserSharedDataWriterWindow(System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string,bool>>? sharedDataWriters);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow.PostgreSQLUserSharedDataWriterWindow(System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_string,bool__).sharedDataWriters'></a>
+
+`sharedDataWriters` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Collections\.Generic\.KeyValuePair&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The emails of the accounts with whether each may write shared data, in the order they are shown\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow.Changes'></a>
+
+## PostgreSQLUserSharedDataWriterWindow\.Changes Property
+
+Gets the accounts whose switch differs from the value they were shown with, with the selected value\. Meaningful only after the dialog was closed with OK\.
+
+```csharp
+public System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string,bool>> Changes { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Collections\.Generic\.KeyValuePair&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow.InitializeComponent()'></a>
+
+## PostgreSQLUserSharedDataWriterWindow\.InitializeComponent\(\) Method
+
+InitializeComponent
+
+```csharp
+public void InitializeComponent();
+```
+
+Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
+
 <a name='DiGi.GIS.PostgreSQL.UI.Windows.UserSignInWindow'></a>
 
 ## UserSignInWindow Class

@@ -18,6 +18,11 @@ namespace DiGi.GIS.PostgreSQL.UI.Constants
         public const string RefreshRoute = "user/session/refresh";
 
         /// <summary>
+        /// Gets the route, relative to the host, that answers whether the signed-in account may write shared data (<c>DiGi.User.WebAPI</c> <c>UserController.GetSharedDataWriterAsync</c>).
+        /// </summary>
+        public const string SharedDataWriterRoute = "user/shareddatawriter";
+
+        /// <summary>
         /// Gets how often a running task checks whether its token is due for renewal. The check reads the token's expiry only; a request is sent once the token is within <see cref="RefreshMargin"/>, and while a renewal keeps failing it is retried at this interval.
         /// </summary>
         public static readonly TimeSpan RefreshCheckInterval = TimeSpan.FromSeconds(30);

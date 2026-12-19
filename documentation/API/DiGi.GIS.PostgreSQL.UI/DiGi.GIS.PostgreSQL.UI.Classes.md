@@ -3395,6 +3395,66 @@ The cancellation token to observe\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True if the task succeeded; otherwise, false\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask'></a>
+
+## UIPostgreSQLUserSharedDataWriterTask Class
+
+Sets which accounts may write shared data, asking for it through [PostgreSQLUserSharedDataWriterWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserSharedDataWriterWindow') each time the task is started\.
+
+Every account starts off and the window shows the stored value, so an account that was never set reads as off rather than as a local default. The value is counted at the moment of storing and without a cache: turning an account off stops its very next write, and results stored earlier stay.
+
+Each successful change is logged with the account and the time by the write itself (`UserPostgreSQLConverter.SetSharedDataWriterAsync`), which this task does not repeat; the line it adds at the end carries only how many accounts changed.
+
+A cancelled dialog ends the run as canceled and changes nothing.
+
+```csharp
+public class UIPostgreSQLUserSharedDataWriterTask : DiGi.Core.Classes.CancelableBackgroundTask, DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → UIPostgreSQLUserSharedDataWriterTask
+
+Implements [IGISPostgreSQLUIObject](DiGi.GIS.PostgreSQL.UI.Interfaces.md#DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces\.IGISPostgreSQLUIObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask.UIPostgreSQLUserSharedDataWriterTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter)'></a>
+
+## UIPostgreSQLUserSharedDataWriterTask\(UserPostgreSQLConverter\) Constructor
+
+Initializes a new instance of the [UIPostgreSQLUserSharedDataWriterTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserSharedDataWriterTask') class\.
+
+```csharp
+public UIPostgreSQLUserSharedDataWriterTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter userPostgreSQLConverter);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask.UIPostgreSQLUserSharedDataWriterTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter).userPostgreSQLConverter'></a>
+
+`userPostgreSQLConverter` [DiGi\.User\.PostgreSQL\.Classes\.UserPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.user.postgresql.classes.userpostgresqlconverter 'DiGi\.User\.PostgreSQL\.Classes\.UserPostgreSQLConverter')
+
+The converter addressing the user database\.
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask.ExecuteAsync(System.Threading.CancellationToken)'></a>
+
+## UIPostgreSQLUserSharedDataWriterTask\.ExecuteAsync\(CancellationToken\) Method
+
+When overridden in a derived class, defines the work to be executed with a cancellation token\.
+
+```csharp
+protected override System.Threading.Tasks.Task<bool> ExecuteAsync(System.Threading.CancellationToken token);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask.ExecuteAsync(System.Threading.CancellationToken).token'></a>
+
+`token` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to observe\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True if the task succeeded; otherwise, false\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.UIStatisticalDataCollectionsWriteTask'></a>
 
 ## UIStatisticalDataCollectionsWriteTask Class

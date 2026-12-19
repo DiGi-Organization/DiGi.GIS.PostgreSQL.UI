@@ -90,6 +90,16 @@ namespace DiGi.GIS.PostgreSQL.UI.Classes
             // Remembered only once the sign-in succeeded, so a mistyped email never replaces one that works.
             Modify.WriteLastUserEmail(email);
 
+            // A statement before the start, not a refusal: an account without the switch still computes and still
+            // sees its results, which are kept as a private workflow output for 90 days instead of being stored.
+            // Asked now because only a signed-in account carries a token to ask the route with, and fail-closed -
+            // a route that could not be answered is read as "may not store", never as a yes.
+            if (!await gISWebAPIManager.SharedDataWriterAsync(tokenString, cancellationToken))
+            {
+                Serilog.Modify.Log("{Type}: {Email} may not store the result in the shared table - the statement was shown before the start", nameof(UIWebAPIBuildingSolarRadiationSolveTask), email ?? string.Empty);
+                application.Dispatcher.Invoke(() => System.Windows.MessageBox.Show(Query.SharedDataWriterMessage(email), "May write shared data", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information));
+            }
+
             PostgreSQLBuildingSolarRadiationSolveOptions = postgreSQLBuildingSolarRadiationSolveOptions;
             TokenString = tokenString;
 

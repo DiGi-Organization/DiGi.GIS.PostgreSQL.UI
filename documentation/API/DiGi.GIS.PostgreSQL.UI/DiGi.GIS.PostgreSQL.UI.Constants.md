@@ -486,6 +486,19 @@ public static readonly TimeSpan RequestTimeout;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.UserSession.SharedDataWriterRoute'></a>
+
+## UserSession\.SharedDataWriterRoute Field
+
+Gets the route, relative to the host, that answers whether the signed\-in account may write shared data \(`DiGi.User.WebAPI``UserController.GetSharedDataWriterAsync`\)\.
+
+```csharp
+public const string SharedDataWriterRoute = "user/shareddatawriter";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.GIS.PostgreSQL.UI.Constants.YearBuiltPrediction'></a>
 
 ## YearBuiltPrediction Class
