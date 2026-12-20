@@ -1,0 +1,49 @@
+<Window x:Class="DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Assistant limits" Height="560" Width="640" MinHeight="380" MinWidth="520"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow"
+        Icon="pack://application:,,,/DiGi.GIS.PostgreSQL.UI;component/Resources/DiGi.GIS.ico">
+    <Grid Margin="5,5,5,5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="33" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="10,5,10,5">
+            <TextBlock x:Name="TextBlock_Description" Text="The limits of the assistants, for everybody or for one account" />
+            <TextBlock x:Name="TextBlock_Models" Text="Messages and tokens with DiGi's models start at 0: until you set them, no account may spend them. A forgotten value opens nothing" />
+            <TextBlock x:Name="TextBlock_Reset" Text="'Reset to default' removes the stored value, and then the value for everybody or the default counts" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,5,10,5">
+            <RadioButton x:Name="RadioButton_Everybody" Content="For everybody" GroupName="Scope" IsChecked="True" Checked="Scope_Changed" />
+            <RadioButton x:Name="RadioButton_Account" Content="For one account" GroupName="Scope" Margin="15,0,0,0" Checked="Scope_Changed" />
+            <ComboBox x:Name="ComboBox_Accounts" Width="260" Height="23" Margin="10,0,0,0" AutomationProperties.Name="Account" SelectionChanged="Accounts_Changed" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="StackPanel_Limits" Margin="10,0,10,0" />
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="3" Margin="10,5,10,5">
+            <TextBlock x:Name="TextBlock_Refusal" Text="" Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,5" />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="TextBlock_Reason" Text="Reason" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBox x:Name="TextBox_Reason" Width="440" Height="23" AutomationProperties.Name="Reason" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5,5,5,5">
+            <Button x:Name="Button_OK" Content="OK" Width="70" Height="23" Margin="5,0,5,0" IsDefault="True" Click="Button_OK_Click" />
+            <Button x:Name="Button_Cancel" Content="Cancel" Width="70" Height="23" Margin="5,0,5,0" IsCancel="True" Click="Button_Cancel_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

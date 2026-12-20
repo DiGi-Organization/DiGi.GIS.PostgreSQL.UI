@@ -46,6 +46,7 @@ Derived
 ↳ [UIPostgreSQLUnitInsertFromFileTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUnitInsertFromFileTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUnitInsertFromFileTask')  
 ↳ [UIPostgreSQLUpdateOccupancyTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUpdateOccupancyTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUpdateOccupancyTask')  
 ↳ [UIPostgreSQLUserAssistantAccessTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserAssistantAccessTask')  
+↳ [UIPostgreSQLUserAssistantLimitsTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantLimitsTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserAssistantLimitsTask')  
 ↳ [UIPostgreSQLUserCreateTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserCreateTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserCreateTask')  
 ↳ [UIPostgreSQLUserSetPasswordTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserSetPasswordTask')  
 ↳ [UIPostgreSQLUserSharedDataWriterTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserSharedDataWriterTask')  

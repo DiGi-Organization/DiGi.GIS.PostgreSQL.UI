@@ -18,6 +18,7 @@
         <StackPanel Grid.Row="0" Margin="10,5,10,10">
             <TextBlock x:Name="TextBlock_Description" Text="Which AI models the assistants may answer each account with" />
             <TextBlock x:Name="TextBlock_Cost" Text="With 'DiGi and own models' the account also uses the models you pay for" />
+            <TextBlock x:Name="TextBlock_WithoutValue" Text="" />
         </StackPanel>
 
         <ScrollViewer x:Name="ScrollViewer_Users" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">

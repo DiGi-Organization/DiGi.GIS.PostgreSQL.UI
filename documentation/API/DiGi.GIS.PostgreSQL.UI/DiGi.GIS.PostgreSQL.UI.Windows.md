@@ -3172,7 +3172,7 @@ The setting the file holds, or null when it holds none\.
 
 Interaction logic for PostgreSQLUserAssistantAccessWindow\.xaml
 
-Shows every account with the AI models the assistants may answer it with, and lets the operator change them. It writes nothing itself: the task that opened it reads [Changes](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow.Changes 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantAccessWindow\.Changes') after OK.
+Shows every account with the AI models the assistants may answer it with, and lets the operator change them. An account nobody has chosen a value for yet starts with no selection and is named in the list above the accounts, until a value is chosen for it - [DiGi\.User\.Enums\.AssistantAccess\.Off](https://learn.microsoft.com/en-us/dotnet/api/digi.user.enums.assistantaccess.off 'DiGi\.User\.Enums\.AssistantAccess\.Off') counts as a choice like any other (23 §8). It writes nothing itself: the task that opened it reads [Changes](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow.Changes 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantAccessWindow\.Changes') after OK.
 
 It has no Import and Export of settings: the values belong to the accounts of one database, not to a run that could be repeated elsewhere.
 
@@ -3220,6 +3220,101 @@ public System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<s
 <a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantAccessWindow.InitializeComponent()'></a>
 
 ## PostgreSQLUserAssistantAccessWindow\.InitializeComponent\(\) Method
+
+InitializeComponent
+
+```csharp
+public void InitializeComponent();
+```
+
+Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow'></a>
+
+## PostgreSQLUserAssistantLimitsWindow Class
+
+Interaction logic for PostgreSQLUserAssistantLimitsWindow\.xaml
+
+Shows the five assistant limits with their defaults and ranges, and lets the operator set or reset the value for everybody or the value for one account. A value outside its range is refused with the range named, a text that is not a number is refused, and every change needs a reason (24 §6). It writes nothing itself: the task that opened it reads [DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantLimitsWindow\.TryGetChanges\(System\.Collections\.Generic\.List\{System\.ValueTuple\{System\.String,System\.Nullable\{System\.Int64\}\}\}@,System\.String@\)](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.ui.windows.postgresqluserassistantlimitswindow.trygetchanges#digi-gis-postgresql-ui-windows-postgresqluserassistantlimitswindow-trygetchanges(system-collections-generic-list{system-valuetuple{system-string-system-nullable{system-int64}}}@-system-string@) 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantLimitsWindow\.TryGetChanges\(System\.Collections\.Generic\.List\{System\.ValueTuple\{System\.String,System\.Nullable\{System\.Int64\}\}\}@,System\.String@\)') after OK.
+
+It has no Import and Export of settings: the values belong to the limits of one database, not to a run that could be repeated elsewhere.
+
+```csharp
+public class PostgreSQLUserAssistantLimitsWindow : System.Windows.Window, System.Windows.Markup.IComponentConnector
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Windows\.Threading\.DispatcherObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcherobject 'System\.Windows\.Threading\.DispatcherObject') → [System\.Windows\.DependencyObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.dependencyobject 'System\.Windows\.DependencyObject') → [System\.Windows\.Media\.Visual](https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.visual 'System\.Windows\.Media\.Visual') → [System\.Windows\.UIElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.uielement 'System\.Windows\.UIElement') → [System\.Windows\.FrameworkElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.frameworkelement 'System\.Windows\.FrameworkElement') → [System\.Windows\.Controls\.Control](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.control 'System\.Windows\.Controls\.Control') → [System\.Windows\.Controls\.ContentControl](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.contentcontrol 'System\.Windows\.Controls\.ContentControl') → [System\.Windows\.Window](https://learn.microsoft.com/en-us/dotnet/api/system.windows.window 'System\.Windows\.Window') → PostgreSQLUserAssistantLimitsWindow
+
+Implements [System\.Windows\.Markup\.IComponentConnector](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector 'System\.Windows\.Markup\.IComponentConnector')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow.PostgreSQLUserAssistantLimitsWindow(System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IDictionary_string,System.Collections.Generic.List_DiGi.User.Classes.AssistantSettingResult__)'></a>
+
+## PostgreSQLUserAssistantLimitsWindow\(IEnumerable\<string\>, IDictionary\<string,List\<AssistantSettingResult\>\>\) Constructor
+
+Initializes a new instance of the [PostgreSQLUserAssistantLimitsWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantLimitsWindow') class\.
+
+```csharp
+public PostgreSQLUserAssistantLimitsWindow(System.Collections.Generic.IEnumerable<string>? emails, System.Collections.Generic.IDictionary<string,System.Collections.Generic.List<DiGi.User.Classes.AssistantSettingResult>>? resultsByEmail);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow.PostgreSQLUserAssistantLimitsWindow(System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IDictionary_string,System.Collections.Generic.List_DiGi.User.Classes.AssistantSettingResult__).emails'></a>
+
+`emails` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The emails of the accounts the operator may set one account's value for, in the order they are offered\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow.PostgreSQLUserAssistantLimitsWindow(System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IDictionary_string,System.Collections.Generic.List_DiGi.User.Classes.AssistantSettingResult__).resultsByEmail'></a>
+
+`resultsByEmail` [System\.Collections\.Generic\.IDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.User\.Classes\.AssistantSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.user.classes.assistantsettingresult 'DiGi\.User\.Classes\.AssistantSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')
+
+The assistant setting results of each account, which hold the value stored for everybody and the one stored for that account\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow.Email'></a>
+
+## PostgreSQLUserAssistantLimitsWindow\.Email Property
+
+Gets the email of the account chosen above, or null when the values are for everybody\.
+
+```csharp
+public string? Email { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow.Reason'></a>
+
+## PostgreSQLUserAssistantLimitsWindow\.Reason Property
+
+Gets the reason typed for the change\. Every change needs one\.
+
+```csharp
+public string? Reason { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow.Source'></a>
+
+## PostgreSQLUserAssistantLimitsWindow\.Source Property
+
+Gets who the changed values are for: [DiGi\.User\.Enums\.AssistantSettingSource\.Platform](https://learn.microsoft.com/en-us/dotnet/api/digi.user.enums.assistantsettingsource.platform 'DiGi\.User\.Enums\.AssistantSettingSource\.Platform') for everybody, or [DiGi\.User\.Enums\.AssistantSettingSource\.Account](https://learn.microsoft.com/en-us/dotnet/api/digi.user.enums.assistantsettingsource.account 'DiGi\.User\.Enums\.AssistantSettingSource\.Account') for the account chosen above\.
+
+```csharp
+public DiGi.User.Enums.AssistantSettingSource Source { get; }
+```
+
+#### Property Value
+[DiGi\.User\.Enums\.AssistantSettingSource](https://learn.microsoft.com/en-us/dotnet/api/digi.user.enums.assistantsettingsource 'DiGi\.User\.Enums\.AssistantSettingSource')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow.InitializeComponent()'></a>
+
+## PostgreSQLUserAssistantLimitsWindow\.InitializeComponent\(\) Method
 
 InitializeComponent
 

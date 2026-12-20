@@ -3333,6 +3333,98 @@ The cancellation token to observe\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True if the task succeeded; otherwise, false\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask.SetAccessAsync(System.Collections.Generic.List_System.Collections.Generic.KeyValuePair_string,DiGi.User.Enums.AssistantAccess__,System.Threading.CancellationToken)'></a>
+
+## UIPostgreSQLUserAssistantAccessTask\.SetAccessAsync\(List\<KeyValuePair\<string,AssistantAccess\>\>, CancellationToken\) Method
+
+Asynchronously stores the chosen assistant access of each account and logs the run: one line per change with the account, the old value and the new one, and one summary line naming how many accounts still have no value chosen by hand, with their names \(23 §8\)\.
+
+A change counts from the account's next request, because the value is read without a cache.
+
+```csharp
+public System.Threading.Tasks.Task<bool> SetAccessAsync(System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string,DiGi.User.Enums.AssistantAccess>>? changes, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask.SetAccessAsync(System.Collections.Generic.List_System.Collections.Generic.KeyValuePair_string,DiGi.User.Enums.AssistantAccess__,System.Threading.CancellationToken).changes'></a>
+
+`changes` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Collections\.Generic\.KeyValuePair&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[DiGi\.User\.Enums\.AssistantAccess](https://learn.microsoft.com/en-us/dotnet/api/digi.user.enums.assistantaccess 'DiGi\.User\.Enums\.AssistantAccess')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The accounts with the access chosen for them\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantAccessTask.SetAccessAsync(System.Collections.Generic.List_System.Collections.Generic.KeyValuePair_string,DiGi.User.Enums.AssistantAccess__,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the run between two accounts\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when every change was stored\.
+
+#### Exceptions
+
+[DiGi\.Core\.Classes\.BackgroundTaskFailureException](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtaskfailureexception 'DiGi\.Core\.Classes\.BackgroundTaskFailureException')  
+Thrown when at least one account could not be changed\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantLimitsTask'></a>
+
+## UIPostgreSQLUserAssistantLimitsTask Class
+
+Sets the limits of the assistants for everybody or for one account, asking for them through [PostgreSQLUserAssistantLimitsWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserAssistantLimitsWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserAssistantLimitsWindow') each time the task is started\.
+
+The five limits with their defaults and ranges are the list in code; a value outside its range is refused by the window and again by the converter, and every change needs a reason. Each change is logged by the converter with the key, the source, the account id, the old value and the new one (24 §7 rule 6), and a change counts from the next message, because the values are read without a cache.
+
+A cancelled dialog ends the run as canceled and changes nothing.
+
+```csharp
+public class UIPostgreSQLUserAssistantLimitsTask : DiGi.Core.Classes.CancelableBackgroundTask, DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → UIPostgreSQLUserAssistantLimitsTask
+
+Implements [IGISPostgreSQLUIObject](DiGi.GIS.PostgreSQL.UI.Interfaces.md#DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces\.IGISPostgreSQLUIObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantLimitsTask.UIPostgreSQLUserAssistantLimitsTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter)'></a>
+
+## UIPostgreSQLUserAssistantLimitsTask\(UserPostgreSQLConverter\) Constructor
+
+Initializes a new instance of the [UIPostgreSQLUserAssistantLimitsTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantLimitsTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserAssistantLimitsTask') class\.
+
+```csharp
+public UIPostgreSQLUserAssistantLimitsTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter userPostgreSQLConverter);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantLimitsTask.UIPostgreSQLUserAssistantLimitsTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter).userPostgreSQLConverter'></a>
+
+`userPostgreSQLConverter` [DiGi\.User\.PostgreSQL\.Classes\.UserPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.user.postgresql.classes.userpostgresqlconverter 'DiGi\.User\.PostgreSQL\.Classes\.UserPostgreSQLConverter')
+
+The converter addressing the user database\.
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantLimitsTask.ExecuteAsync(System.Threading.CancellationToken)'></a>
+
+## UIPostgreSQLUserAssistantLimitsTask\.ExecuteAsync\(CancellationToken\) Method
+
+When overridden in a derived class, defines the work to be executed with a cancellation token\.
+
+```csharp
+protected override System.Threading.Tasks.Task<bool> ExecuteAsync(System.Threading.CancellationToken token);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserAssistantLimitsTask.ExecuteAsync(System.Threading.CancellationToken).token'></a>
+
+`token` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to observe\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True if the task succeeded; otherwise, false\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserCreateTask'></a>
 
 ## UIPostgreSQLUserCreateTask Class
