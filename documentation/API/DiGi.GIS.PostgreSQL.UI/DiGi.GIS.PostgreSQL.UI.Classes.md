@@ -3395,6 +3395,131 @@ The cancellation token to observe\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True if the task succeeded; otherwise, false\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask'></a>
+
+## UIPostgreSQLUserSetPasswordTask Class
+
+Replaces the password of an existing account in the user database, asking for it through
+[PostgreSQLUserSetPasswordOptionsWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserSetPasswordOptionsWindow') each time the task is started\. It is the operator\-side
+half of D69: until e\-mail exists, the operator creates accounts and passes passwords on, and without this a
+password could never be replaced by the operator\.
+
+The password rules are the ones the API applies, from the one function of DiGi.User.PostgreSQL#2
+            (`Query.IsPasswordAcceptable`) - this task does not restate them, and neither does the window. The
+            password reaches the derivation and nothing else: not the row, not the log, and not a field on this task.
+
+The write goes through `UserPostgreSQLConverter.ChangePasswordAsync`, which stores the password,
+            moves `sessions_valid_from` to that moment and ends the account's access tokens - all three in one
+            transaction - so every session opened before this run is refused by the User, Node and GIS routes, also
+            after a restart. A running host sees the change within 60 s; no restart of it is needed.
+
+Every refusal - an account that does not exist, a password the rules refuse, a database that cannot be
+            reached - is thrown as a [DiGi\.Core\.Classes\.BackgroundTaskFailureException](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtaskfailureexception 'DiGi\.Core\.Classes\.BackgroundTaskFailureException') rather than returned, so the task row
+            carries the reason on hover instead of a bare Failed with the reason buried in the log file. A cancelled
+            dialog is not a refusal: the run ends as canceled through [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask'), and the
+            tray logs no error (DiGi-Organization/DiGi.GIS.PostgreSQL.UI#61).
+
+```csharp
+public class UIPostgreSQLUserSetPasswordTask : DiGi.Core.Classes.CancelableBackgroundTask, DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → UIPostgreSQLUserSetPasswordTask
+
+Implements [IGISPostgreSQLUIObject](DiGi.GIS.PostgreSQL.UI.Interfaces.md#DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces\.IGISPostgreSQLUIObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.UIPostgreSQLUserSetPasswordTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter)'></a>
+
+## UIPostgreSQLUserSetPasswordTask\(UserPostgreSQLConverter\) Constructor
+
+Initializes a new instance of the [UIPostgreSQLUserSetPasswordTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserSetPasswordTask') class\.
+
+```csharp
+public UIPostgreSQLUserSetPasswordTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter userPostgreSQLConverter);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.UIPostgreSQLUserSetPasswordTask(DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverter).userPostgreSQLConverter'></a>
+
+`userPostgreSQLConverter` [DiGi\.User\.PostgreSQL\.Classes\.UserPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.user.postgresql.classes.userpostgresqlconverter 'DiGi\.User\.PostgreSQL\.Classes\.UserPostgreSQLConverter')
+
+The converter addressing the user database the account lives in\.
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.ExecuteAsync(System.Threading.CancellationToken)'></a>
+
+## UIPostgreSQLUserSetPasswordTask\.ExecuteAsync\(CancellationToken\) Method
+
+When overridden in a derived class, defines the work to be executed with a cancellation token\.
+
+```csharp
+protected override System.Threading.Tasks.Task<bool> ExecuteAsync(System.Threading.CancellationToken token);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.ExecuteAsync(System.Threading.CancellationToken).token'></a>
+
+`token` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to observe\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True if the task succeeded; otherwise, false\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.SetPasswordAsync(string,string,bool,System.Threading.CancellationToken)'></a>
+
+## UIPostgreSQLUserSetPasswordTask\.SetPasswordAsync\(string, string, bool, CancellationToken\) Method
+
+Replaces the password of an existing account: applies the password rules, derives the credential and
+writes it with `UserPostgreSQLConverter.ChangePasswordAsync`, which also moves
+`sessions_valid_from` and ends the account's access tokens unless [endAccessTokens](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.SetPasswordAsync(string,string,bool,System.Threading.CancellationToken).endAccessTokens 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLUserSetPasswordTask\.SetPasswordAsync\(string, string, bool, System\.Threading\.CancellationToken\)\.endAccessTokens')
+is false \- the three in one transaction, so a failure leaves all three as they were\.
+
+The dialog is deliberately not part of this method: the rules and the write are the whole storage
+            chain, and they are testable without a window on the thread (DiGi-Organization/DiGi.GIS.PostgreSQL.UI#79).
+
+The success of the write is logged by the write itself, with the account and whether the tokens
+            ended, so this method adds no second line for the same change.
+
+```csharp
+public System.Threading.Tasks.Task<bool> SetPasswordAsync(string? email, string? password, bool endAccessTokens, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.SetPasswordAsync(string,string,bool,System.Threading.CancellationToken).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The email of the existing account\. This value can be null\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.SetPasswordAsync(string,string,bool,System.Threading.CancellationToken).password'></a>
+
+`password` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The new password, in plain text\. This value can be null\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.SetPasswordAsync(string,string,bool,System.Threading.CancellationToken).endAccessTokens'></a>
+
+`endAccessTokens` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to end the account's personal access tokens with the password; false to keep them\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSetPasswordTask.SetPasswordAsync(string,string,bool,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task whose result is true when the password was stored\.
+
+#### Exceptions
+
+[DiGi\.Core\.Classes\.BackgroundTaskFailureException](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtaskfailureexception 'DiGi\.Core\.Classes\.BackgroundTaskFailureException')  
+The account does not exist, the password is refused by the rules, or the database could not be reached \- nothing was written in any of these\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLUserSharedDataWriterTask'></a>
 
 ## UIPostgreSQLUserSharedDataWriterTask Class

@@ -3344,6 +3344,102 @@ public void InitializeComponent();
 
 Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
 
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow'></a>
+
+## PostgreSQLUserSetPasswordOptionsWindow Class
+
+Interaction logic for PostgreSQLUserSetPasswordOptionsWindow\.xaml
+
+Asks for the account whose password is replaced, the new password twice, and whether the account's
+            access tokens end with it - ticked, because that is what setting a password does unless the operator
+            unticks it (21 §5 point 6).
+
+It does not repeat the password rules: the rule lives in one function
+            (`Query.IsPasswordAcceptable` of DiGi.User.PostgreSQL#2) and the task applies it, so this window only
+            collects what was typed. Like the create window it carries no options object - the password would outlive
+            the dialog on the task for the life of the process.
+
+```csharp
+public class PostgreSQLUserSetPasswordOptionsWindow : System.Windows.Window, System.Windows.Markup.IComponentConnector
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Windows\.Threading\.DispatcherObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcherobject 'System\.Windows\.Threading\.DispatcherObject') → [System\.Windows\.DependencyObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.dependencyobject 'System\.Windows\.DependencyObject') → [System\.Windows\.Media\.Visual](https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.visual 'System\.Windows\.Media\.Visual') → [System\.Windows\.UIElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.uielement 'System\.Windows\.UIElement') → [System\.Windows\.FrameworkElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.frameworkelement 'System\.Windows\.FrameworkElement') → [System\.Windows\.Controls\.Control](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.control 'System\.Windows\.Controls\.Control') → [System\.Windows\.Controls\.ContentControl](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.contentcontrol 'System\.Windows\.Controls\.ContentControl') → [System\.Windows\.Window](https://learn.microsoft.com/en-us/dotnet/api/system.windows.window 'System\.Windows\.Window') → PostgreSQLUserSetPasswordOptionsWindow
+
+Implements [System\.Windows\.Markup\.IComponentConnector](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector 'System\.Windows\.Markup\.IComponentConnector')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow.PostgreSQLUserSetPasswordOptionsWindow(System.Collections.Generic.IEnumerable_string_)'></a>
+
+## PostgreSQLUserSetPasswordOptionsWindow\(IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [PostgreSQLUserSetPasswordOptionsWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.PostgreSQLUserSetPasswordOptionsWindow') class\.
+
+```csharp
+public PostgreSQLUserSetPasswordOptionsWindow(System.Collections.Generic.IEnumerable<string>? emails);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow.PostgreSQLUserSetPasswordOptionsWindow(System.Collections.Generic.IEnumerable_string_).emails'></a>
+
+`emails` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The addresses of the existing accounts, in the order they are offered\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow.Email'></a>
+
+## PostgreSQLUserSetPasswordOptionsWindow\.Email Property
+
+Gets the email of the account chosen\. Meaningful only after the dialog was closed with OK\.
+
+```csharp
+public string? Email { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow.EndAccessTokens'></a>
+
+## PostgreSQLUserSetPasswordOptionsWindow\.EndAccessTokens Property
+
+Gets whether the account's access tokens were ended with the password\. Meaningful only after the dialog
+was closed with OK; the window opens with it ticked\.
+
+```csharp
+public bool EndAccessTokens { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow.Password'></a>
+
+## PostgreSQLUserSetPasswordOptionsWindow\.Password Property
+
+Gets the plain text password typed\. It exists only between the dialog being closed with OK and the
+credential being derived, and is never written to the database or to a log\.
+
+```csharp
+public string? Password { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSetPasswordOptionsWindow.InitializeComponent()'></a>
+
+## PostgreSQLUserSetPasswordOptionsWindow\.InitializeComponent\(\) Method
+
+InitializeComponent
+
+```csharp
+public void InitializeComponent();
+```
+
+Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
+
 <a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLUserSharedDataWriterWindow'></a>
 
 ## PostgreSQLUserSharedDataWriterWindow Class
