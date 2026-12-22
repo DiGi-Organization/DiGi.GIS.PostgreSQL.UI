@@ -733,6 +733,274 @@ The reason nothing was read, or null when exactly one setting was\.
 [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingMatchTaskOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingmatchtaskoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingMatchTaskOptions')  
 The setting the file holds, or null when it holds none\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow Class
+
+Interaction logic for OpenBuildingPlanningMeasureOptionsWindow\.xaml
+
+Asks what decides a run of the planning measures (DiGi-Organization/DiGi.GIS.PostgreSQL#128): which datasets - BDOT10k, the reference, and the five footprint datasets -, the scope (a county list or an EPSG:2180 bounding box), the grid cell sizes, the minimum footprint areas, the cap of the nearest-building search and whether the results replace the stored ones.
+
+Every dataset checked is stored as "all" ([DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions\.DatasetKeys](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingplanningmeasuretaskoptions.datasetkeys 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions\.DatasetKeys') null). Lists are separated by spaces or semicolons, and numbers are read in the invariant culture first and in the current one second. What the run needs is asked through [OpenBuildingPlanningMeasureOptionsMessage\(PostgreSQLOpenBuildingPlanningMeasureTaskOptions\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.OpenBuildingPlanningMeasureOptionsMessage(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.OpenBuildingPlanningMeasureOptionsMessage\(DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions\)') before OK returns, so the operator is told while the dialog is open.
+
+The settings can be exported to a JSON file and imported again. Importing only fills the controls: nothing runs until OK, and OK validates the imported values like typed ones.
+
+The window works on a copy, so a cancelled dialog leaves the settings of an earlier run exactly as they were.
+
+```csharp
+public class OpenBuildingPlanningMeasureOptionsWindow : System.Windows.Window, System.Windows.Markup.IComponentConnector
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Windows\.Threading\.DispatcherObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcherobject 'System\.Windows\.Threading\.DispatcherObject') → [System\.Windows\.DependencyObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.dependencyobject 'System\.Windows\.DependencyObject') → [System\.Windows\.Media\.Visual](https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.visual 'System\.Windows\.Media\.Visual') → [System\.Windows\.UIElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.uielement 'System\.Windows\.UIElement') → [System\.Windows\.FrameworkElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.frameworkelement 'System\.Windows\.FrameworkElement') → [System\.Windows\.Controls\.Control](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.control 'System\.Windows\.Controls\.Control') → [System\.Windows\.Controls\.ContentControl](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.contentcontrol 'System\.Windows\.Controls\.ContentControl') → [System\.Windows\.Window](https://learn.microsoft.com/en-us/dotnet/api/system.windows.window 'System\.Windows\.Window') → OpenBuildingPlanningMeasureOptionsWindow
+
+Implements [System\.Windows\.Markup\.IComponentConnector](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector 'System\.Windows\.Markup\.IComponentConnector')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.OpenBuildingPlanningMeasureOptionsWindow(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions,System.Collections.Generic.IEnumerable_DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DReference_)'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\(PostgreSQLOpenBuildingPlanningMeasureTaskOptions, IEnumerable\<AdministrativeAreal2DReference\>\) Constructor
+
+Initializes a new instance of the [OpenBuildingPlanningMeasureOptionsWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.OpenBuildingPlanningMeasureOptionsWindow') class\.
+
+```csharp
+public OpenBuildingPlanningMeasureOptionsWindow(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions? postgreSQLOpenBuildingPlanningMeasureTaskOptions, System.Collections.Generic.IEnumerable<DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DReference>? administrativeAreal2DReferences);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.OpenBuildingPlanningMeasureOptionsWindow(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions,System.Collections.Generic.IEnumerable_DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DReference_).postgreSQLOpenBuildingPlanningMeasureTaskOptions'></a>
+
+`postgreSQLOpenBuildingPlanningMeasureTaskOptions` [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingplanningmeasuretaskoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions')
+
+The options the controls are filled from; null uses the defaults \(every dataset, the proposed measures, results stored\)\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.OpenBuildingPlanningMeasureOptionsWindow(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions,System.Collections.Generic.IEnumerable_DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DReference_).administrativeAreal2DReferences'></a>
+
+`administrativeAreal2DReferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DReference](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.administrativeareal2dreference 'DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DReference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts to choose from, one entry per piece\. Nothing is preselected unless the options name parts: the scope is required, and a dialog that opens with every county ticked invites a national run as the default\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.PostgreSQLOpenBuildingPlanningMeasureTaskOptions'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions Property
+
+Gets the options the window holds\. They carry the values of the controls only once the dialog has been closed with OK; until then, and after a cancellation, they are the values it was opened with\.
+
+```csharp
+public DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions PostgreSQLOpenBuildingPlanningMeasureTaskOptions { get; }
+```
+
+#### Property Value
+[DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingplanningmeasuretaskoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.DatasetCheckBoxes()'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.DatasetCheckBoxes\(\) Method
+
+The dataset check boxes with the key each one stands for, in the order they are shown\.
+
+```csharp
+private (System.Windows.Controls.CheckBox CheckBox,string DatasetKey)[] DatasetCheckBoxes();
+```
+
+#### Returns
+[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Windows\.Controls\.CheckBox](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.checkbox 'System\.Windows\.Controls\.CheckBox')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The pairs of check box and dataset key\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.InitializeComponent()'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.InitializeComponent\(\) Method
+
+InitializeComponent
+
+```csharp
+public void InitializeComponent();
+```
+
+Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.SetControls(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions)'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.SetControls\(PostgreSQLOpenBuildingPlanningMeasureTaskOptions\) Method
+
+Fills every control from the options \- on opening, and again on an import, so a value the options leave
+out clears its control rather than keeping what was typed before\. Internal so a fact can fill a window
+from a settings file the way Import does, without a file dialog\.
+
+```csharp
+internal void SetControls(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions postgreSQLOpenBuildingPlanningMeasureTaskOptions);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.SetControls(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions).postgreSQLOpenBuildingPlanningMeasureTaskOptions'></a>
+
+`postgreSQLOpenBuildingPlanningMeasureTaskOptions` [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingplanningmeasuretaskoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions')
+
+The options to show\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.SetParameters(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions)'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.SetParameters\(PostgreSQLOpenBuildingPlanningMeasureTaskOptions\) Method
+
+Shows the grid cell sizes, the minimum areas and the search distance of a set of options, in the invariant culture\.
+
+```csharp
+private void SetParameters(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions postgreSQLOpenBuildingPlanningMeasureTaskOptions);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.SetParameters(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions).postgreSQLOpenBuildingPlanningMeasureTaskOptions'></a>
+
+`postgreSQLOpenBuildingPlanningMeasureTaskOptions` [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingplanningmeasuretaskoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions')
+
+The options whose values are shown\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.SetScopeControls()'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.SetScopeControls\(\) Method
+
+Shows the scope form that is checked and hides the other one, so the window never offers a county selection and a box to fill at the same time\.
+
+```csharp
+private void SetScopeControls();
+```
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.Split(string)'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.Split\(string\) Method
+
+Splits a typed list on spaces and semicolons; a comma is left to the number, which may use it as its decimal mark\.
+
+```csharp
+private static string[] Split(string? text);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.Split(string).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The typed text\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The entries; none for blank text\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryGetOptions(string)'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.TryGetOptions\(string\) Method
+
+Reads every control into the window's options and checks them, without closing the window or showing a message \- the part of OK a fact can drive, because a message box would hang it\.
+
+The options are written only when every control reads and the result passes [OpenBuildingPlanningMeasureOptionsMessage\(PostgreSQLOpenBuildingPlanningMeasureTaskOptions\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.OpenBuildingPlanningMeasureOptionsMessage(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.OpenBuildingPlanningMeasureOptionsMessage\(DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions\)'); a refusal leaves them as they were.
+
+```csharp
+internal bool TryGetOptions(out string? message);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryGetOptions(string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reason the controls cannot start a run, or null when they can\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the options now hold the controls' values and can start a run\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryParse(string,double)'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.TryParse\(string, double\) Method
+
+Reads a number typed in the invariant culture \(`0.5`\) or, failing that, in the current one \(`0,5` under `pl-PL`\)\.
+
+```csharp
+private static bool TryParse(string? text, out double value);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryParse(string,double).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The typed text\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryParse(string,double).value'></a>
+
+`value` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The number read, or zero\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the text is a finite number\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryReadOptions(bool,DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions,string)'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.TryReadOptions\(bool, PostgreSQLOpenBuildingPlanningMeasureTaskOptions, string\) Method
+
+Reads every control into a candidate set of options, writing nothing and showing no message\.
+
+Complete (OK) requires at least one dataset and a scope, and finishes with [OpenBuildingPlanningMeasureOptionsMessage\(PostgreSQLOpenBuildingPlanningMeasureTaskOptions\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.OpenBuildingPlanningMeasureOptionsMessage(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.OpenBuildingPlanningMeasureOptionsMessage\(DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions\)'), so the measures and the scope of the run are checked while the dialog can still be corrected. Export reads the same controls without those requirements - no dataset checked is an empty set, never "all", and an empty scope is left out - so a half-prepared window can be saved; what is still refused is what could not be written back as typed: a list or a distance that does not read as numbers and a bounding box with only some of its four coordinates. A file out of range is refused by OK when it is read back, exactly as when it is typed.
+
+```csharp
+internal bool TryReadOptions(bool complete, out DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions? options, out string? message);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryReadOptions(bool,DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions,string).complete'></a>
+
+`complete` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True for OK: a dataset and a scope are required and the whole options set is validated\. False for an export: an unfinished window is saved as it stands\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryReadOptions(bool,DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions,string).options'></a>
+
+`options` [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingplanningmeasuretaskoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions')
+
+The options the controls describe, or null when they could not be read\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryReadOptions(bool,DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reason the controls could not be read, or null when they could\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the controls read into options\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryReadSettings(string,string)'></a>
+
+## OpenBuildingPlanningMeasureOptionsWindow\.TryReadSettings\(string, string\) Method
+
+Reads the settings an exported file holds\. Exactly one planning measure options object is accepted: a
+file of another window's settings carries a different type name and cannot be read as this one, and a
+file holding several objects describes several settings, none of which is this window's\.
+
+```csharp
+internal static DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions? TryReadSettings(string? json, out string? message);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryReadSettings(string,string).json'></a>
+
+`json` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file content\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingPlanningMeasureOptionsWindow.TryReadSettings(string,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reason nothing was read, or null when exactly one setting was\.
+
+#### Returns
+[DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingplanningmeasuretaskoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions')  
+The setting the file holds, or null when it holds none\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Windows.PostgreSQLBuilding2DRefreshOptionsWindow'></a>
 
 ## PostgreSQLBuilding2DRefreshOptionsWindow Class

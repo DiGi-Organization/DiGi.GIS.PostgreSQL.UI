@@ -750,6 +750,29 @@ The options to check, or null\.
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The message naming the first problem found, or null when the options can start a run\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Query.OpenBuildingPlanningMeasureOptionsMessage(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions)'></a>
+
+## Query\.OpenBuildingPlanningMeasureOptionsMessage\(PostgreSQLOpenBuildingPlanningMeasureTaskOptions\) Method
+
+Names why a set of open building planning measure options cannot start a run, or answers null when it can \(DiGi\-Organization/DiGi\.GIS\.PostgreSQL\#128\)\.
+
+Asked while the options dialog is still open, and again by the tray task, so a run that would be refused or would compute nothing is named before it starts. The checks, in order: the datasets (null is BDOT10k and all five footprint datasets; an empty set, GHS-OBAT - centroids - or an unknown key is refused), the minimum areas (at least one, each 0 or more), the grid cell sizes (each above 0; none computes no grid), the search distance (above 0) and exactly one scope form - a county list or a bounding box with an area.
+
+```csharp
+public static string? OpenBuildingPlanningMeasureOptionsMessage(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions? postgreSQLOpenBuildingPlanningMeasureTaskOptions);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.OpenBuildingPlanningMeasureOptionsMessage(DiGi.GIS.PostgreSQL.Classes.PostgreSQLOpenBuildingPlanningMeasureTaskOptions).postgreSQLOpenBuildingPlanningMeasureTaskOptions'></a>
+
+`postgreSQLOpenBuildingPlanningMeasureTaskOptions` [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlopenbuildingplanningmeasuretaskoptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLOpenBuildingPlanningMeasureTaskOptions')
+
+The options to check, or null\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The message naming the first problem found, or null when the options can start a run\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Query.OpenBuildingSourcePaths(string,string)'></a>
 
 ## Query\.OpenBuildingSourcePaths\(string, string\) Method
