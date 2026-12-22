@@ -158,6 +158,11 @@ namespace DiGi.GIS.PostgreSQL.UI
                     // the task starts; it reads BDOT10k on Main and the footprints on Storage.
                     result.Add(Visual(new UIOpenBuildingMatchTask(gISPostgreSQLConverterManager), "Match open buildings to BDOT10k", "Matches the open building footprints (EUBUCCO, Overture, OSM, DBSM, Microsoft) to BDOT10k and replaces the links in building_dataset_match for the county groups in scope. The datasets, the scope (county parts or a bounding box), the rule parameters and whether to store the links are asked for when the task is started. Import the datasets first"));
 
+                    // The planning measures of BDOT10k and the open datasets (DiGi-Organization/DiGi.GIS.PostgreSQL#128):
+                    // computed once and stored on Storage, because a nearest-building search over a county is too heavy
+                    // to run per request. It reads the one-to-one links of the matching above for the LoD2 roof areas.
+                    result.Add(Visual(new UIOpenBuildingPlanningMeasureTask(gISPostgreSQLConverterManager), "Compute open building planning measures", "Computes built-up area, distance to the nearest building and roof area of BDOT10k and the open building datasets per county part, municipality and grid cell into building_dataset_planning_measure. The datasets, the scope (county parts or a bounding box), the grid cell sizes, the minimum areas, the search distance and whether to store the results are asked for when the task is started. Match the datasets to BDOT10k first"));
+
                     // A permanent repair path, in contrast to the temporary county part repair of issue
                     // DiGi-Organization/DiGi.GIS.PostgreSQL#68, which was deleted once the mismatches it chased
                     // were gone: the unique_id-keyed tables stay keyed on (county_id, reference), so a row
