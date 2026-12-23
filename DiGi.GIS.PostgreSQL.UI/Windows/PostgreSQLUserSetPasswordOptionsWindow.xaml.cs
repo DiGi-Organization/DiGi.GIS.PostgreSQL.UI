@@ -11,7 +11,8 @@ namespace DiGi.GIS.PostgreSQL.UI.Windows
     /// unticks it (21 §5 point 6).</para>
     /// <para>It does not repeat the password rules: the rule lives in one function
     /// (<c>Query.IsPasswordAcceptable</c> of DiGi.User.PostgreSQL#2) and the task applies it, so this window only
-    /// collects what was typed. Like the create window it carries no options object - the password would outlive
+    /// collects what was typed. No account is preselected: the operator chooses the one whose password is replaced,
+    /// so an OK given without looking cannot fall on whichever account happens to be first. Like the create window it carries no options object - the password would outlive
     /// the dialog on the task for the life of the process.</para>
     /// </summary>
     public partial class PostgreSQLUserSetPasswordOptionsWindow : Window
@@ -109,11 +110,6 @@ namespace DiGi.GIS.PostgreSQL.UI.Windows
                 };
 
                 ComboBox_Account.Items.Add(comboBoxItem);
-            }
-
-            if (ComboBox_Account.Items.Count > 0)
-            {
-                ComboBox_Account.SelectedIndex = 0;
             }
         }
     }

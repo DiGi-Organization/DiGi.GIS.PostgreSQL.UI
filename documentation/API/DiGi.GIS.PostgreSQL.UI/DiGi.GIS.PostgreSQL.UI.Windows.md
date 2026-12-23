@@ -3719,7 +3719,8 @@ Asks for the account whose password is replaced, the new password twice, and whe
 
 It does not repeat the password rules: the rule lives in one function
             (`Query.IsPasswordAcceptable` of DiGi.User.PostgreSQL#2) and the task applies it, so this window only
-            collects what was typed. Like the create window it carries no options object - the password would outlive
+            collects what was typed. No account is preselected: the operator chooses the one whose password is replaced,
+            so an OK given without looking cannot fall on whichever account happens to be first. Like the create window it carries no options object - the password would outlive
             the dialog on the task for the life of the process.
 
 ```csharp
