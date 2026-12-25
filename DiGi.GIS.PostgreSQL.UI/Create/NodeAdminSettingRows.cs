@@ -10,7 +10,7 @@ namespace DiGi.GIS.PostgreSQL.UI
     {
         /// <summary>
         /// The lines of the Settings list: one per setting the server lists, in its order.
-        /// <para>The keys, values and ranges are the server's. Its answer names neither the meaning of a setting nor the levels it may be set at, so both come from the settings list of DiGi.Node; a key this application does not know yet is shown without them and offers no account.</para>
+        /// <para>Everything about a setting is what the server says: the page keeps no list of its own, so a setting added on the server is complete here without a new build. An answer that names no levels offers the value for everybody only, and the server still refuses what may not be set.</para>
         /// </summary>
         /// <param name="nodeSettingsResult">The answer of the server.</param>
         /// <returns>The lines, or null for no answer.</returns>
@@ -24,14 +24,13 @@ namespace DiGi.GIS.PostgreSQL.UI
             List<NodeAdminSettingRow> result = [];
             foreach (NodeSettingResult nodeSettingResult in nodeSettingResults)
             {
-                NodeSettingDefinition? nodeSettingDefinition = DiGi.Node.Query.NodeSettingDefinition(nodeSettingResult.Key);
-                List<NodeSettingSource>? nodeSettingSources = nodeSettingDefinition?.NodeSettingSources;
+                List<NodeSettingSource>? nodeSettingSources = nodeSettingResult.NodeSettingSources;
                 NodeSettingUsage? nodeSettingUsage = nodeSettingsResult.NodeSettingUsages?.FirstOrDefault(x => x.Key == nodeSettingResult.Key);
 
                 result.Add(new NodeAdminSettingRow(
                     nodeSettingResult.Key,
-                    DiGi.Node.Query.NodeSettingDescription(nodeSettingResult.Key),
-                    nodeSettingDefinition?.Unit,
+                    nodeSettingResult.Description,
+                    nodeSettingResult.Unit,
                     nodeSettingResult.DefaultValue,
                     $"{nodeSettingResult.Minimum} – {nodeSettingResult.Maximum}",
                     nodeSettingResult.PlatformValue,

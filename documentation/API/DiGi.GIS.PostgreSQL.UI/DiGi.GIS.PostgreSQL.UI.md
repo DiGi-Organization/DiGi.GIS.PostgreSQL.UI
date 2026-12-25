@@ -158,7 +158,7 @@ The answer; a server that cannot be reached is an unsuccessful answer with its r
 
 The lines of the Settings list: one per setting the server lists, in its order\.
 
-The keys, values and ranges are the server's. Its answer names neither the meaning of a setting nor the levels it may be set at, so both come from the settings list of DiGi.Node; a key this application does not know yet is shown without them and offers no account.
+Everything about a setting is what the server says: the page keeps no list of its own, so a setting added on the server is complete here without a new build. An answer that names no levels offers the value for everybody only, and the server still refuses what may not be set.
 
 ```csharp
 public static System.Collections.Generic.List<DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow>? NodeAdminSettingRows(DiGi.Node.Classes.NodeSettingsResult? nodeSettingsResult);
