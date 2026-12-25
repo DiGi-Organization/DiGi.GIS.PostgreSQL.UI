@@ -11,6 +11,11 @@ namespace DiGi.GIS.PostgreSQL.UI.Constants
         public const string GISWebAPIClientConfigurationFile = "GIS_WebAPI_Client.conf";
 
         /// <summary>
+        /// Gets the file name of the connection file of the "DiGi Node" page: the address of the server and the operator key.
+        /// </summary>
+        public const string NodeWebAPIClientConfigurationFile = "Node_WebAPI_Client.conf";
+
+        /// <summary>
         /// Gets the file name of the per-user file that remembers the email of the last successful sign-in, in <see cref="DirectoryName.LocalApplicationData"/> (<see cref="Query.UserSignInFilePath"/>). It never holds a password.
         /// </summary>
         public const string UserSignInFile = "UserSignIn.conf";

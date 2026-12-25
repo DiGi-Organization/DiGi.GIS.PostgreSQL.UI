@@ -212,6 +212,19 @@ public const string Model = "model.pt";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.FileName.NodeWebAPIClientConfigurationFile'></a>
+
+## FileName\.NodeWebAPIClientConfigurationFile Field
+
+Gets the file name of the connection file of the "DiGi Node" page: the address of the server and the operator key\.
+
+```csharp
+public const string NodeWebAPIClientConfigurationFile = "Node_WebAPI_Client.conf";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.GIS.PostgreSQL.UI.Constants.FileName.UserSignInFile'></a>
 
 ## FileName\.UserSignInFile Field
@@ -311,6 +324,45 @@ public const string Key = "Key";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.Names.NodeAdminClientConfigurationFile'></a>
+
+## Names\.NodeAdminClientConfigurationFile Class
+
+Provides constant key names for [NodeAdminClientConfigurationFile](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile') settings\.
+
+```csharp
+public static class Names.NodeAdminClientConfigurationFile
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeAdminClientConfigurationFile
+### Fields
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.Names.NodeAdminClientConfigurationFile.Key'></a>
+
+## Names\.NodeAdminClientConfigurationFile\.Key Field
+
+Gets the configuration key name for the operator key\.
+
+```csharp
+public const string Key = "Key";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.Names.NodeAdminClientConfigurationFile.Url'></a>
+
+## Names\.NodeAdminClientConfigurationFile\.Url Field
+
+Gets the configuration key name for the address of the server\.
+
+```csharp
+public const string Url = "Url";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.GIS.PostgreSQL.UI.Constants.Names.UserSignInFile'></a>
 
 ## Names\.UserSignInFile Class
@@ -332,6 +384,123 @@ Gets the configuration key name for the email of the last successful sign\-in\.
 
 ```csharp
 public const string Email = "Email";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri'></a>
+
+## NodeAdminUri Class
+
+The operator routes of DiGi Node, relative to the address of the server \(DiGi\.Node `04 - Node Protocol.md`, "Operator routes"\)\.
+
+```csharp
+public static class NodeAdminUri
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeAdminUri
+### Fields
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri.Accounts'></a>
+
+## NodeAdminUri\.Accounts Field
+
+The accounts; one account is below it, under its identifier\.
+
+```csharp
+public const string Accounts = "node/admin/accounts";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri.Alarms'></a>
+
+## NodeAdminUri\.Alarms Field
+
+The open alarms and those of the last 90 days\.
+
+```csharp
+public const string Alarms = "node/admin/alarms";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri.Jobs'></a>
+
+## NodeAdminUri\.Jobs Field
+
+Jobs and workflows\.
+
+```csharp
+public const string Jobs = "node/admin/jobs";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri.Nodes'></a>
+
+## NodeAdminUri\.Nodes Field
+
+Every machine that was not removed\.
+
+```csharp
+public const string Nodes = "node/admin/nodes";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri.Packages'></a>
+
+## NodeAdminUri\.Packages Field
+
+The packages; one package is below it, under its identifier\.
+
+```csharp
+public const string Packages = "node/admin/packages";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri.Resume'></a>
+
+## NodeAdminUri\.Resume Field
+
+The end of stop now, everything\.
+
+```csharp
+public const string Resume = "node/admin/resume";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri.Settings'></a>
+
+## NodeAdminUri\.Settings Field
+
+The settings\.
+
+```csharp
+public const string Settings = "node/admin/settings";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Constants.NodeAdminUri.Stop'></a>
+
+## NodeAdminUri\.Stop Field
+
+Stop now, everything\.
+
+```csharp
+public const string Stop = "node/admin/stop";
 ```
 
 #### Field Value

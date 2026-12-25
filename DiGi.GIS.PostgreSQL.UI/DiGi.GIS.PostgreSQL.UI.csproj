@@ -209,6 +209,11 @@
     <Reference Include="DiGi.OSM">
       <HintPath>..\..\DiGi.OSM\bin\DiGi.OSM.dll</HintPath>
     </Reference>
+    <!-- The contracts of the operator routes of DiGi Node, for the "DiGi Node" page (DiGi.GIS.PostgreSQL.UI#81). The page
+         talks to the server over HTTP only, so nothing else of DiGi.Node belongs here. -->
+    <Reference Include="DiGi.Node">
+      <HintPath>..\..\DiGi.Node\bin\DiGi.Node.dll</HintPath>
+    </Reference>
     <Reference Include="DiGi.PostgreSQL">
       <HintPath>..\..\DiGi.PostgreSQL\bin\DiGi.PostgreSQL.dll</HintPath>
     </Reference>

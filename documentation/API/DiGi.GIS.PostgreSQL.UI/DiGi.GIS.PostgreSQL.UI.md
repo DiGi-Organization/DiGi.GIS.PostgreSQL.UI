@@ -69,6 +69,112 @@ The optional path to the configuration file\. If omitted, resolves from the exec
 [GISPostgreSQLConverterManagerConfigurationFile](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.GISPostgreSQLConverterManagerConfigurationFile 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.GISPostgreSQLConverterManagerConfigurationFile')  
 A [GISPostgreSQLConverterManagerConfigurationFile\(string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Create.GISPostgreSQLConverterManagerConfigurationFile(string) 'DiGi\.GIS\.PostgreSQL\.UI\.Create\.GISPostgreSQLConverterManagerConfigurationFile\(string\)') instance if successful; otherwise, null\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Create.HttpClient_NodeAdmin(DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile,System.Net.Http.HttpMessageHandler)'></a>
+
+## Create\.HttpClient\_NodeAdmin\(NodeAdminClientConfigurationFile, HttpMessageHandler\) Method
+
+Creates the client of the operator routes: the address of the connection file and its key in the header `key`\.
+
+The key leaves the machine only over HTTPS; plain HTTP is accepted for this machine itself. Redirects are not followed, so the key never reaches another address.
+
+```csharp
+public static System.Net.Http.HttpClient? HttpClient_NodeAdmin(DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile? nodeAdminClientConfigurationFile, System.Net.Http.HttpMessageHandler? httpMessageHandler=null);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.HttpClient_NodeAdmin(DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile,System.Net.Http.HttpMessageHandler).nodeAdminClientConfigurationFile'></a>
+
+`nodeAdminClientConfigurationFile` [NodeAdminClientConfigurationFile](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile')
+
+The connection file\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.HttpClient_NodeAdmin(DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile,System.Net.Http.HttpMessageHandler).httpMessageHandler'></a>
+
+`httpMessageHandler` [System\.Net\.Http\.HttpMessageHandler](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpmessagehandler 'System\.Net\.Http\.HttpMessageHandler')
+
+The handler that sends the requests, or null for a handler of its own\. The client does not dispose a handler that was passed\.
+
+#### Returns
+[System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')  
+The client, or null without a file, a key or an address the key may be sent to\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.NodeAdminClientConfigurationFile(string)'></a>
+
+## Create\.NodeAdminClientConfigurationFile\(string\) Method
+
+Reads the connection file of the "DiGi Node" page\.
+
+```csharp
+public static DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile? NodeAdminClientConfigurationFile(string? path=null);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.NodeAdminClientConfigurationFile(string).path'></a>
+
+`path` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The path of the file, or null for `Node_WebAPI_Client.conf` beside the application\.
+
+#### Returns
+[NodeAdminClientConfigurationFile](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile')  
+The file, or null when there is none or it cannot be read\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.NodeAdminResponseAsync(System.Net.Http.HttpClient,System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)'></a>
+
+## Create\.NodeAdminResponseAsync\(HttpClient, HttpRequestMessage, CancellationToken\) Method
+
+Sends one request to an operator route and reads the answer\. A request is sent once: an action is never repeated on its own\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse> NodeAdminResponseAsync(System.Net.Http.HttpClient? httpClient, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.NodeAdminResponseAsync(System.Net.Http.HttpClient,System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The client of [HttpClient\_NodeAdmin\(NodeAdminClientConfigurationFile, HttpMessageHandler\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Create.HttpClient_NodeAdmin(DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile,System.Net.Http.HttpMessageHandler) 'DiGi\.GIS\.PostgreSQL\.UI\.Create\.HttpClient\_NodeAdmin\(DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile, System\.Net\.Http\.HttpMessageHandler\)')\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.NodeAdminResponseAsync(System.Net.Http.HttpClient,System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken).httpRequestMessage'></a>
+
+`httpRequestMessage` [System\.Net\.Http\.HttpRequestMessage](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httprequestmessage 'System\.Net\.Http\.HttpRequestMessage')
+
+The request\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.NodeAdminResponseAsync(System.Net.Http.HttpClient,System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeAdminResponse](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminResponse')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer; a server that cannot be reached is an unsuccessful answer with its reason\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.NodeAdminSettingRows(DiGi.Node.Classes.NodeSettingsResult)'></a>
+
+## Create\.NodeAdminSettingRows\(NodeSettingsResult\) Method
+
+The lines of the Settings list: one per setting the server lists, in its order\.
+
+The keys, values and ranges are the server's. Its answer names neither the meaning of a setting nor the levels it may be set at, so both come from the settings list of DiGi.Node; a key this application does not know yet is shown without them and offers no account.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow>? NodeAdminSettingRows(DiGi.Node.Classes.NodeSettingsResult? nodeSettingsResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Create.NodeAdminSettingRows(DiGi.Node.Classes.NodeSettingsResult).nodeSettingsResult'></a>
+
+`nodeSettingsResult` [DiGi\.Node\.Classes\.NodeSettingsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingsresult 'DiGi\.Node\.Classes\.NodeSettingsResult')
+
+The answer of the server\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAdminSettingRow](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminSettingRow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The lines, or null for no answer\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Create.VisualBackgroundTasks(DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager,DiGi.User.PostgreSQL.Classes.UserPostgreSQLConverterManager,DiGi.GIS.WebAPI.Classes.GISWebAPIManager,DiGi.GIS.PostgreSQL.UI.Enums.Mode,string)'></a>
 
 ## Create\.VisualBackgroundTasks\(GISPostgreSQLConverterManager, UserPostgreSQLConverterManager, GISWebAPIManager, Mode, string\) Method
@@ -226,6 +332,45 @@ public static class Modify
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Modify
 ### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Modify.NodeAdminPostAsync(thisSystem.Net.Http.HttpClient,string,DiGi.Core.Interfaces.ISerializableObject,System.Threading.CancellationToken)'></a>
+
+## Modify\.NodeAdminPostAsync\(this HttpClient, string, ISerializableObject, CancellationToken\) Method
+
+Sends an action to an operator route\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse> NodeAdminPostAsync(this System.Net.Http.HttpClient? httpClient, string requestUri, DiGi.Core.Interfaces.ISerializableObject serializableObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Modify.NodeAdminPostAsync(thisSystem.Net.Http.HttpClient,string,DiGi.Core.Interfaces.ISerializableObject,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The client of [HttpClient\_NodeAdmin\(NodeAdminClientConfigurationFile, HttpMessageHandler\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Create.HttpClient_NodeAdmin(DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile,System.Net.Http.HttpMessageHandler) 'DiGi\.GIS\.PostgreSQL\.UI\.Create\.HttpClient\_NodeAdmin\(DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile, System\.Net\.Http\.HttpMessageHandler\)')\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Modify.NodeAdminPostAsync(thisSystem.Net.Http.HttpClient,string,DiGi.Core.Interfaces.ISerializableObject,System.Threading.CancellationToken).requestUri'></a>
+
+`requestUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The route, relative to the address of the server\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Modify.NodeAdminPostAsync(thisSystem.Net.Http.HttpClient,string,DiGi.Core.Interfaces.ISerializableObject,System.Threading.CancellationToken).serializableObject'></a>
+
+`serializableObject` [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')
+
+The body, with the reason of the operator\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Modify.NodeAdminPostAsync(thisSystem.Net.Http.HttpClient,string,DiGi.Core.Interfaces.ISerializableObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeAdminResponse](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminResponse')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer\.
 
 <a name='DiGi.GIS.PostgreSQL.UI.Modify.WriteLastUserEmail(string,string)'></a>
 
@@ -651,6 +796,251 @@ The file to read, or null for [UserSignInFilePath\(\)](DiGi.GIS.PostgreSQL.UI.md
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The remembered email, trimmed, or null when there is none\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminGetAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeAdminGetAsync\(this HttpClient, string, CancellationToken\) Method
+
+Reads an operator route\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse> NodeAdminGetAsync(this System.Net.Http.HttpClient? httpClient, string requestUri, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminGetAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The client of [HttpClient\_NodeAdmin\(NodeAdminClientConfigurationFile, HttpMessageHandler\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Create.HttpClient_NodeAdmin(DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile,System.Net.Http.HttpMessageHandler) 'DiGi\.GIS\.PostgreSQL\.UI\.Create\.HttpClient\_NodeAdmin\(DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile, System\.Net\.Http\.HttpMessageHandler\)')\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminGetAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken).requestUri'></a>
+
+`requestUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The route, relative to the address of the server\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminGetAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeAdminResponse](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminResponse')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminMessage(System.Net.HttpStatusCode,string)'></a>
+
+## Query\.NodeAdminMessage\(HttpStatusCode, string\) Method
+
+Says for the operator why an operator route refused a request\.
+
+```csharp
+public static string NodeAdminMessage(System.Net.HttpStatusCode httpStatusCode, string? json);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminMessage(System.Net.HttpStatusCode,string).httpStatusCode'></a>
+
+`httpStatusCode` [System\.Net\.HttpStatusCode](https://learn.microsoft.com/en-us/dotnet/api/system.net.httpstatuscode 'System\.Net\.HttpStatusCode')
+
+The status of the answer\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminMessage(System.Net.HttpStatusCode,string).json'></a>
+
+`json` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The body of the answer\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The message; the message of the server is kept, because it names for example the range of a setting\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminRequestUri(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int)'></a>
+
+## Query\.NodeAdminRequestUri\(Nullable\<NodeJobStatus\>, Nullable\<Guid\>, int\) Method
+
+The route that lists jobs and workflows\.
+
+```csharp
+public static string NodeAdminRequestUri(System.Nullable<DiGi.Node.Enums.NodeJobStatus> nodeJobStatus, System.Nullable<System.Guid> nodeId, int take);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminRequestUri(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int).nodeJobStatus'></a>
+
+`nodeJobStatus` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.Node\.Enums\.NodeJobStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobstatus 'DiGi\.Node\.Enums\.NodeJobStatus')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Only this state, or null for every state\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminRequestUri(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Only this machine, or null for every machine\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminRequestUri(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int).take'></a>
+
+`take` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of jobs, and of workflows\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The route with its query\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminRequestUri(System.Nullable_int_)'></a>
+
+## Query\.NodeAdminRequestUri\(Nullable\<int\>\) Method
+
+The route that reads the settings\.
+
+```csharp
+public static string NodeAdminRequestUri(System.Nullable<int> userId);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminRequestUri(System.Nullable_int_).userId'></a>
+
+`userId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The account whose values are read too, or null for the values for everybody only\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The route with its query\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminResult_T_(string)'></a>
+
+## Query\.NodeAdminResult\<T\>\(string\) Method
+
+Reads the result an operator route answered with\.
+
+```csharp
+public static T? NodeAdminResult<T>(string? json)
+    where T : class, DiGi.Core.Interfaces.ISerializableObject;
+```
+#### Type parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminResult_T_(string).T'></a>
+
+`T`
+
+The type of the result\.
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminResult_T_(string).json'></a>
+
+`json` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The body of the answer\.
+
+#### Returns
+[T](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.NodeAdminResult_T_(string).T 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.NodeAdminResult\<T\>\(string\)\.T')  
+The result, or null when the body is none, such as the page of a proxy under a success status\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminText(object)'></a>
+
+## Query\.NodeAdminText\(object\) Method
+
+Writes a value of the "DiGi Node" page as its text: a time in the local zone, an enum by its description, an account by its address and number\.
+
+```csharp
+public static string NodeAdminText(object? value);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminText(object).value'></a>
+
+`value` [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')
+
+The value\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The text; empty for no value\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminText_Json(string)'></a>
+
+## Query\.NodeAdminText\_Json\(string\) Method
+
+Writes a JSON text of the server, such as the evidence of a dispute, over several lines\.
+
+```csharp
+public static string NodeAdminText_Json(string? json);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminText_Json(string).json'></a>
+
+`json` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON text\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The indented text; the text as it is when it is no JSON; empty for no text\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminUserId(string)'></a>
+
+## Query\.NodeAdminUserId\(string\) Method
+
+The number of the account typed or chosen on the "DiGi Node" page: a number, or a text of the list, which ends in `(#number)` or is `#number`\.
+
+```csharp
+public static System.Nullable<int> NodeAdminUserId(string? text);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminUserId(string).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The text\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The number, or null when the text names none\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminUsers(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminNode_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminJob_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminWorkflow_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminPackage_)'></a>
+
+## Query\.NodeAdminUsers\(IEnumerable\<NodeAdminNode\>, IEnumerable\<NodeAdminJob\>, IEnumerable\<NodeAdminWorkflow\>, IEnumerable\<NodeAdminPackage\>\) Method
+
+The accounts the lists of the page name: owners of machines and packages, and accounts of jobs and workflows\.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeUser> NodeAdminUsers(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAdminNode>? nodeAdminNodes, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAdminJob>? nodeAdminJobs, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAdminWorkflow>? nodeAdminWorkflows, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAdminPackage>? nodeAdminPackages);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminUsers(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminNode_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminJob_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminWorkflow_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminPackage_).nodeAdminNodes'></a>
+
+`nodeAdminNodes` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.NodeAdminNode](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminnode 'DiGi\.Node\.Classes\.NodeAdminNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The machines\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminUsers(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminNode_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminJob_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminWorkflow_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminPackage_).nodeAdminJobs'></a>
+
+`nodeAdminJobs` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.NodeAdminJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminjob 'DiGi\.Node\.Classes\.NodeAdminJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The jobs\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminUsers(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminNode_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminJob_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminWorkflow_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminPackage_).nodeAdminWorkflows'></a>
+
+`nodeAdminWorkflows` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.NodeAdminWorkflow](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminworkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The workflows\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Query.NodeAdminUsers(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminNode_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminJob_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminWorkflow_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminPackage_).nodeAdminPackages'></a>
+
+`nodeAdminPackages` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.NodeAdminPackage](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminpackage 'DiGi\.Node\.Classes\.NodeAdminPackage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The packages\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+Each account once, by address and then number\.
 
 <a name='DiGi.GIS.PostgreSQL.UI.Query.OpenBuildingFileFilter(string)'></a>
 

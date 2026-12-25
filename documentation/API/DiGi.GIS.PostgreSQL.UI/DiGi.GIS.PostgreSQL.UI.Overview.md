@@ -7,6 +7,7 @@
 | [DiGi\.GIS\.PostgreSQL\.UI](DiGi.GIS.PostgreSQL.UI.md 'DiGi\.GIS\.PostgreSQL\.UI') | |
 | [DiGi\.GIS\.PostgreSQL\.UI\.Classes](DiGi.GIS.PostgreSQL.UI.Classes.md 'DiGi\.GIS\.PostgreSQL\.UI\.Classes') | |
 | [DiGi\.GIS\.PostgreSQL\.UI\.Constants](DiGi.GIS.PostgreSQL.UI.Constants.md 'DiGi\.GIS\.PostgreSQL\.UI\.Constants') | |
+| [DiGi\.GIS\.PostgreSQL\.UI\.Controls](DiGi.GIS.PostgreSQL.UI.Controls.md 'DiGi\.GIS\.PostgreSQL\.UI\.Controls') | |
 | [DiGi\.GIS\.PostgreSQL\.UI\.Enums](DiGi.GIS.PostgreSQL.UI.Enums.md 'DiGi\.GIS\.PostgreSQL\.UI\.Enums') | |
 | [DiGi\.GIS\.PostgreSQL\.UI\.Interfaces](DiGi.GIS.PostgreSQL.UI.Interfaces.md 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces') | |
 | [DiGi\.GIS\.PostgreSQL\.UI\.Windows](DiGi.GIS.PostgreSQL.UI.Windows.md 'DiGi\.GIS\.PostgreSQL\.UI\.Windows') | |

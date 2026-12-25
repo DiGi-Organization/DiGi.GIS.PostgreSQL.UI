@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiGi.GIS.PostgreSQL.UI.Windows"
         xmlns:controls="clr-namespace:DiGi.UI.WPF.Controls;assembly=DiGi.UI.WPF"
+        xmlns:nodeAdmin="clr-namespace:DiGi.GIS.PostgreSQL.UI.Controls"
         mc:Ignorable="d"
         Title="GIS PostgreSQL" Height="450" Width="800"
         MinHeight="450" MinWidth="620"
@@ -22,6 +23,12 @@
             <TabItem x:Name="TabItem_Server" Header="Server">
                 <Grid Background="#FFE5E5E5">
                     <controls:VisualBackgroundTasksControl x:Name="VisualBackgroundTasksControl_Server" VisualBackgroundTasks="{Binding VisualBackgroundTasks_Server}" />
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="TabItem_Node" Header="DiGi Node">
+                <Grid Background="#FFE5E5E5">
+                    <nodeAdmin:NodeAdminControl x:Name="NodeAdminControl_Node" />
                 </Grid>
             </TabItem>
         </TabControl>

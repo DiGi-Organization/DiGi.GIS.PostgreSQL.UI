@@ -287,6 +287,71 @@ public void InitializeComponent();
 
 Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
 
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.NodeAdminReasonWindow'></a>
+
+## NodeAdminReasonWindow Class
+
+The confirmation of an action of the "DiGi Node" page: what will happen, and the reason, which the server logs\.
+
+```csharp
+public class NodeAdminReasonWindow : System.Windows.Window, System.Windows.Markup.IComponentConnector
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Windows\.Threading\.DispatcherObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcherobject 'System\.Windows\.Threading\.DispatcherObject') → [System\.Windows\.DependencyObject](https://learn.microsoft.com/en-us/dotnet/api/system.windows.dependencyobject 'System\.Windows\.DependencyObject') → [System\.Windows\.Media\.Visual](https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.visual 'System\.Windows\.Media\.Visual') → [System\.Windows\.UIElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.uielement 'System\.Windows\.UIElement') → [System\.Windows\.FrameworkElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.frameworkelement 'System\.Windows\.FrameworkElement') → [System\.Windows\.Controls\.Control](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.control 'System\.Windows\.Controls\.Control') → [System\.Windows\.Controls\.ContentControl](https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.contentcontrol 'System\.Windows\.Controls\.ContentControl') → [System\.Windows\.Window](https://learn.microsoft.com/en-us/dotnet/api/system.windows.window 'System\.Windows\.Window') → NodeAdminReasonWindow
+
+Implements [System\.Windows\.Markup\.IComponentConnector](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector 'System\.Windows\.Markup\.IComponentConnector')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.NodeAdminReasonWindow.NodeAdminReasonWindow(string,string)'></a>
+
+## NodeAdminReasonWindow\(string, string\) Constructor
+
+Initializes a new instance of the [NodeAdminReasonWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.NodeAdminReasonWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.NodeAdminReasonWindow') class\.
+
+```csharp
+public NodeAdminReasonWindow(string title, string message);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.NodeAdminReasonWindow.NodeAdminReasonWindow(string,string).title'></a>
+
+`title` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The action\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.NodeAdminReasonWindow.NodeAdminReasonWindow(string,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What will happen\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.NodeAdminReasonWindow.Reason'></a>
+
+## NodeAdminReasonWindow\.Reason Property
+
+Gets the reason that was entered, without surrounding spaces\.
+
+```csharp
+public string Reason { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Windows.NodeAdminReasonWindow.InitializeComponent()'></a>
+
+## NodeAdminReasonWindow\.InitializeComponent\(\) Method
+
+InitializeComponent
+
+```csharp
+public void InitializeComponent();
+```
+
+Implements [InitializeComponent\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.markup.icomponentconnector.initializecomponent 'System\.Windows\.Markup\.IComponentConnector\.InitializeComponent')
+
 <a name='DiGi.GIS.PostgreSQL.UI.Windows.OpenBuildingImportOptionsWindow'></a>
 
 ## OpenBuildingImportOptionsWindow Class

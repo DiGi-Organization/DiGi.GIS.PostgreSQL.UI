@@ -17,6 +17,22 @@ namespace DiGi.GIS.PostgreSQL.UI.Constants
         }
 
         /// <summary>
+        /// Provides constant key names for <see cref="Classes.NodeAdminClientConfigurationFile"/> settings.
+        /// </summary>
+        public static class NodeAdminClientConfigurationFile
+        {
+            /// <summary>
+            /// Gets the configuration key name for the address of the server.
+            /// </summary>
+            public const string Url = "Url";
+
+            /// <summary>
+            /// Gets the configuration key name for the operator key.
+            /// </summary>
+            public const string Key = "Key";
+        }
+
+        /// <summary>
         /// Provides constant key names for the <see cref="FileName.UserSignInFile"/> settings.
         /// </summary>
         public static class UserSignInFile

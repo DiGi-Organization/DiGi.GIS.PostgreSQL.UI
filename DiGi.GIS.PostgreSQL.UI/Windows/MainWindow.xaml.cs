@@ -5,6 +5,7 @@ using DiGi.UI.WPF.Interfaces;
 using DiGi.User.PostgreSQL.Classes;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Net.Http;
 using System.Windows;
 
 namespace DiGi.GIS.PostgreSQL.UI.Windows
@@ -93,6 +94,11 @@ namespace DiGi.GIS.PostgreSQL.UI.Windows
             {
                 TabItem_Server.Visibility = Visibility.Hidden;
             }
+
+            // The page reads nothing until it is shown; without an operator key it only says how to set one up.
+            HttpClient? httpClient = Create.HttpClient_NodeAdmin(Create.NodeAdminClientConfigurationFile());
+            NodeAdminControl_Node.SetHttpClient(httpClient);
+            Closed += (x, y) => httpClient?.Dispose();
         }
     }
 }

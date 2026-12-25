@@ -235,6 +235,526 @@ protected override DiGi.GIS.PostgreSQL.UI.Windows.MainWindow GetWindow();
 [MainWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.MainWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.MainWindow')  
 An instance of the [MainWindow](DiGi.GIS.PostgreSQL.UI.Windows.md#DiGi.GIS.PostgreSQL.UI.Windows.MainWindow 'DiGi\.GIS\.PostgreSQL\.UI\.Windows\.MainWindow') class\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile'></a>
+
+## NodeAdminClientConfigurationFile Class
+
+The connection file of the "DiGi Node" page: the address of the server and the operator key of its `node/admin/` routes\.
+
+```csharp
+public class NodeAdminClientConfigurationFile : DiGi.Core.Classes.ConfigurationFile, DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.ConfigurationFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.configurationfile 'DiGi\.Core\.Classes\.ConfigurationFile') → NodeAdminClientConfigurationFile
+
+Implements [IGISPostgreSQLUIObject](DiGi.GIS.PostgreSQL.UI.Interfaces.md#DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces\.IGISPostgreSQLUIObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile.NodeAdminClientConfigurationFile()'></a>
+
+## NodeAdminClientConfigurationFile\(\) Constructor
+
+Initializes a new instance of the [NodeAdminClientConfigurationFile](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile') class\.
+
+```csharp
+public NodeAdminClientConfigurationFile();
+```
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile.NodeAdminClientConfigurationFile(DiGi.Core.Classes.ConfigurationFile)'></a>
+
+## NodeAdminClientConfigurationFile\(ConfigurationFile\) Constructor
+
+Initializes a new instance of the [NodeAdminClientConfigurationFile](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile') class from a read configuration file\.
+
+```csharp
+public NodeAdminClientConfigurationFile(DiGi.Core.Classes.ConfigurationFile? configurationFile);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile.NodeAdminClientConfigurationFile(DiGi.Core.Classes.ConfigurationFile).configurationFile'></a>
+
+`configurationFile` [DiGi\.Core\.Classes\.ConfigurationFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.configurationfile 'DiGi\.Core\.Classes\.ConfigurationFile')
+
+The configuration file\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile.NodeAdminClientConfigurationFile(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminClientConfigurationFile\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminClientConfigurationFile](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminClientConfigurationFile') class from its JSON representation\.
+
+```csharp
+public NodeAdminClientConfigurationFile(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile.NodeAdminClientConfigurationFile(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile.Key'></a>
+
+## NodeAdminClientConfigurationFile\.Key Property
+
+Gets or sets the operator key\. It is a secret: it is never logged or shown\.
+
+```csharp
+public string? Key { get; set; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminClientConfigurationFile.Url'></a>
+
+## NodeAdminClientConfigurationFile\.Url Property
+
+Gets or sets the address of the server\.
+
+```csharp
+public string? Url { get; set; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse'></a>
+
+## NodeAdminResponse Class
+
+What an operator route answered\.
+
+```csharp
+public class NodeAdminResponse
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeAdminResponse
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse.NodeAdminResponse(bool,string,string)'></a>
+
+## NodeAdminResponse\(bool, string, string\) Constructor
+
+Initializes a new instance of the [NodeAdminResponse](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminResponse') class\.
+
+```csharp
+public NodeAdminResponse(bool succeeded, string? json, string? message);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse.NodeAdminResponse(bool,string,string).succeeded'></a>
+
+`succeeded` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the server answered with a success status\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse.NodeAdminResponse(bool,string,string).json'></a>
+
+`json` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The body of a successful answer\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse.NodeAdminResponse(bool,string,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What went wrong, for the operator\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse.Json'></a>
+
+## NodeAdminResponse\.Json Property
+
+Gets the body of a successful answer\.
+
+```csharp
+public string? Json { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse.Message'></a>
+
+## NodeAdminResponse\.Message Property
+
+Gets what went wrong, for the operator; null after a success\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminResponse.Succeeded'></a>
+
+## NodeAdminResponse\.Succeeded Property
+
+Gets the answer whether the server answered with a success status\.
+
+```csharp
+public bool Succeeded { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow'></a>
+
+## NodeAdminSettingRow Class
+
+One line of the Settings list: what the server says about a setting, with its meaning and the levels it may be set at\.
+
+```csharp
+public class NodeAdminSettingRow : DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeAdminSettingRow
+
+Implements [IGISPostgreSQLUIObject](DiGi.GIS.PostgreSQL.UI.Interfaces.md#DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces\.IGISPostgreSQLUIObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool)'></a>
+
+## NodeAdminSettingRow\(string, string, string, long, string, Nullable\<long\>, Nullable\<long\>, long, NodeSettingSource, Nullable\<long\>, bool, bool\) Constructor
+
+Initializes a new instance of the [NodeAdminSettingRow](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.NodeAdminSettingRow') class\.
+
+```csharp
+public NodeAdminSettingRow(string? key, string? description, string? unit, long defaultValue, string range, System.Nullable<long> platformValue, System.Nullable<long> accountValue, long value, DiGi.Node.Enums.NodeSettingSource source, System.Nullable<long> usage, bool isPlatformSettable, bool isAccountSettable);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The key\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).description'></a>
+
+`description` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the setting means\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).unit'></a>
+
+`unit` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unit of the value\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).defaultValue'></a>
+
+`defaultValue` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The value that counts when nobody stored one\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).range'></a>
+
+`range` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The smallest and the largest value\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).platformValue'></a>
+
+`platformValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored value for everybody, or null\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).accountValue'></a>
+
+`accountValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored value for the account, or null\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).value'></a>
+
+`value` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The value that counts\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).source'></a>
+
+`source` [DiGi\.Node\.Enums\.NodeSettingSource](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodesettingsource 'DiGi\.Node\.Enums\.NodeSettingSource')
+
+Where the value that counts comes from\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).usage'></a>
+
+`usage` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+What the account uses of the limit, or null\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).isPlatformSettable'></a>
+
+`isPlatformSettable` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the operator sets it for everybody\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.NodeAdminSettingRow(string,string,string,long,string,System.Nullable_long_,System.Nullable_long_,long,DiGi.Node.Enums.NodeSettingSource,System.Nullable_long_,bool,bool).isAccountSettable'></a>
+
+`isAccountSettable` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the operator sets it for one account\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.AccountValue'></a>
+
+## NodeAdminSettingRow\.AccountValue Property
+
+Gets the stored value for the account, or null\.
+
+```csharp
+public System.Nullable<long> AccountValue { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.DefaultValue'></a>
+
+## NodeAdminSettingRow\.DefaultValue Property
+
+Gets the value that counts when nobody stored one\.
+
+```csharp
+public long DefaultValue { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.Description'></a>
+
+## NodeAdminSettingRow\.Description Property
+
+Gets what the setting means\.
+
+```csharp
+public string? Description { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.IsAccountSettable'></a>
+
+## NodeAdminSettingRow\.IsAccountSettable Property
+
+Gets the answer whether the operator sets it for one account\.
+
+```csharp
+public bool IsAccountSettable { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.IsPlatformSettable'></a>
+
+## NodeAdminSettingRow\.IsPlatformSettable Property
+
+Gets the answer whether the operator sets it for everybody\.
+
+```csharp
+public bool IsPlatformSettable { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.Key'></a>
+
+## NodeAdminSettingRow\.Key Property
+
+Gets the key\.
+
+```csharp
+public string? Key { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.PlatformValue'></a>
+
+## NodeAdminSettingRow\.PlatformValue Property
+
+Gets the stored value for everybody, or null\.
+
+```csharp
+public System.Nullable<long> PlatformValue { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.Range'></a>
+
+## NodeAdminSettingRow\.Range Property
+
+Gets the smallest and the largest value\.
+
+```csharp
+public string Range { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.Source'></a>
+
+## NodeAdminSettingRow\.Source Property
+
+Gets where the value that counts comes from\.
+
+```csharp
+public DiGi.Node.Enums.NodeSettingSource Source { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodeSettingSource](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodesettingsource 'DiGi\.Node\.Enums\.NodeSettingSource')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.Unit'></a>
+
+## NodeAdminSettingRow\.Unit Property
+
+Gets the unit of the value\.
+
+```csharp
+public string? Unit { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.Usage'></a>
+
+## NodeAdminSettingRow\.Usage Property
+
+Gets what the account uses of the limit, or null\.
+
+```csharp
+public System.Nullable<long> Usage { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminSettingRow.Value'></a>
+
+## NodeAdminSettingRow\.Value Property
+
+Gets the value that counts\.
+
+```csharp
+public long Value { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter'></a>
+
+## NodeAdminTextConverter Class
+
+Shows a value in a list of the "DiGi Node" page as [NodeAdminText\(object\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.NodeAdminText(object) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.NodeAdminText\(object\)') writes it\.
+
+```csharp
+public class NodeAdminTextConverter : System.Windows.Data.IValueConverter, DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeAdminTextConverter
+
+Implements [System\.Windows\.Data\.IValueConverter](https://learn.microsoft.com/en-us/dotnet/api/system.windows.data.ivalueconverter 'System\.Windows\.Data\.IValueConverter'), [IGISPostgreSQLUIObject](DiGi.GIS.PostgreSQL.UI.Interfaces.md#DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces\.IGISPostgreSQLUIObject')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.Convert(object,System.Type,object,System.Globalization.CultureInfo)'></a>
+
+## NodeAdminTextConverter\.Convert\(object, Type, object, CultureInfo\) Method
+
+Converts a value\.
+
+```csharp
+public object Convert(object? value, System.Type targetType, object? parameter, System.Globalization.CultureInfo culture);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.Convert(object,System.Type,object,System.Globalization.CultureInfo).value'></a>
+
+`value` [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')
+
+The value produced by the binding source\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.Convert(object,System.Type,object,System.Globalization.CultureInfo).targetType'></a>
+
+`targetType` [System\.Type](https://learn.microsoft.com/en-us/dotnet/api/system.type 'System\.Type')
+
+The type of the binding target property\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.Convert(object,System.Type,object,System.Globalization.CultureInfo).parameter'></a>
+
+`parameter` [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')
+
+The converter parameter to use\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.Convert(object,System.Type,object,System.Globalization.CultureInfo).culture'></a>
+
+`culture` [System\.Globalization\.CultureInfo](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo 'System\.Globalization\.CultureInfo')
+
+The culture to use in the converter\.
+
+Implements [Convert\(object, Type, object, CultureInfo\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.data.ivalueconverter.convert#system-windows-data-ivalueconverter-convert(system-object-system-type-system-object-system-globalization-cultureinfo) 'System\.Windows\.Data\.IValueConverter\.Convert\(System\.Object,System\.Type,System\.Object,System\.Globalization\.CultureInfo\)')
+
+#### Returns
+[System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')  
+A converted value\. If the method returns [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null'), the valid null value is used\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.ConvertBack(object,System.Type,object,System.Globalization.CultureInfo)'></a>
+
+## NodeAdminTextConverter\.ConvertBack\(object, Type, object, CultureInfo\) Method
+
+Converts a value\.
+
+```csharp
+public object ConvertBack(object? value, System.Type targetType, object? parameter, System.Globalization.CultureInfo culture);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.ConvertBack(object,System.Type,object,System.Globalization.CultureInfo).value'></a>
+
+`value` [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')
+
+The value that is produced by the binding target\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.ConvertBack(object,System.Type,object,System.Globalization.CultureInfo).targetType'></a>
+
+`targetType` [System\.Type](https://learn.microsoft.com/en-us/dotnet/api/system.type 'System\.Type')
+
+The type to convert to\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.ConvertBack(object,System.Type,object,System.Globalization.CultureInfo).parameter'></a>
+
+`parameter` [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')
+
+The converter parameter to use\.
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.NodeAdminTextConverter.ConvertBack(object,System.Type,object,System.Globalization.CultureInfo).culture'></a>
+
+`culture` [System\.Globalization\.CultureInfo](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo 'System\.Globalization\.CultureInfo')
+
+The culture to use in the converter\.
+
+Implements [ConvertBack\(object, Type, object, CultureInfo\)](https://learn.microsoft.com/en-us/dotnet/api/system.windows.data.ivalueconverter.convertback#system-windows-data-ivalueconverter-convertback(system-object-system-type-system-object-system-globalization-cultureinfo) 'System\.Windows\.Data\.IValueConverter\.ConvertBack\(System\.Object,System\.Type,System\.Object,System\.Globalization\.CultureInfo\)')
+
+#### Returns
+[System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')  
+A converted value\. If the method returns [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null'), the valid null value is used\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.PostgreSQLBuildingModelBuildingInformationUpdateOptions'></a>
 
 ## PostgreSQLBuildingModelBuildingInformationUpdateOptions Class
