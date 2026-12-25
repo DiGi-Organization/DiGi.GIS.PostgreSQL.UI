@@ -122,6 +122,11 @@
                             <DataGridTextColumn Header="Version" Binding="{Binding Version}" />
                             <DataGridTextColumn Header="Trust" Binding="{Binding Trust, Converter={StaticResource NodeAdminTextConverter}}" />
                             <DataGridTextColumn Header="Owner" Binding="{Binding Owner, Converter={StaticResource NodeAdminTextConverter}}" CanUserSort="False" />
+                            <!-- In MiB, the unit of limits.memoryMiB in a manifest: the author sets the next version's limit from these (25 §1). -->
+                            <DataGridTextColumn Header="Memory limit (MiB)" Binding="{Binding MemoryLimitMiB}" />
+                            <DataGridTextColumn Header="Memory used, p95 (MiB)" Binding="{Binding MemoryPeakMiB}" />
+                            <!-- "#" writes nothing for 0: a package without a measured run shows its limit only. -->
+                            <DataGridTextColumn Header="Measured runs" Binding="{Binding MemoryMeasureCount, StringFormat='{}{0:#}'}" />
                             <DataGridTextColumn Header="Published" Binding="{Binding CreatedAt, Converter={StaticResource NodeAdminTextConverter}}" />
                             <DataGridTextColumn Header="Withdrawn" Binding="{Binding DisabledAt, Converter={StaticResource NodeAdminTextConverter}}" />
                             <DataGridTextColumn Header="Stopped" Binding="{Binding StoppedAt, Converter={StaticResource NodeAdminTextConverter}}" />
