@@ -90,6 +90,8 @@ namespace DiGi.GIS.PostgreSQL.UI
                     if (building2DPostgreSQLConverter is not null)
                     {
                         result.Add(Visual(new UIPostgreSQLBuilding2DRefreshTask(building2DPostgreSQLConverter, gISPostgreSQLConverterManager.GetPostgreSQLConverter<AdministrativeAreal2DPostgreSQLConverter>()), "Refresh Building2Ds", "Re-derives each building's subdivision_id from its outline - the smallest subdivision containing it. Batch size, override existing, nested-layer-only and the counties are asked for when the task is started; unscoped and overriding it walks every building in the country"));
+                        // DiGi.GIS.PostgreSQL#165: fills geometry_source of the rows already stored, without new identifiers. Asks for the package when started.
+                        result.Add(Visual(new UIPostgreSQLBuilding2DGeometrySourceUpdateTask(gISPostgreSQLConverterManager), "Backfill building geometry sources", "Reads the BDOT10k package the buildings were imported from and writes only the geometry source of the stored rows. Counties with no building left without one are skipped"));
                         result.Add(Visual(new PostgreSQLBuilding2DCreateTableTask(building2DPostgreSQLConverter), "Create Building2D table", "Creates or updates (table indexes etc.) Building2D table in database"));
                         OrtoAreaPostgreSQLConverter? ortoAreaPostgreSQLConverter = gISPostgreSQLConverterManager.GetPostgreSQLConverter<OrtoAreaPostgreSQLConverter>();
                         if (ortoAreaPostgreSQLConverter is not null)

@@ -2660,6 +2660,38 @@ The cancellation token used to observe while writing the task to stop executing\
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result is true if the operation succeeded; otherwise, false\.
 
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLBuilding2DGeometrySourceUpdateTask'></a>
+
+## UIPostgreSQLBuilding2DGeometrySourceUpdateTask Class
+
+Tray entry of [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DGeometrySourceUpdateTask](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlbuilding2dgeometrysourceupdatetask 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DGeometrySourceUpdateTask'): asks for the BDOT10k package and runs the backfill \(DiGi\-Organization/DiGi\.GIS\.PostgreSQL\#165\)\.
+
+```csharp
+public class UIPostgreSQLBuilding2DGeometrySourceUpdateTask : DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DGeometrySourceUpdateTask, DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → [DiGi\.Core\.Classes\.ReportableBackgroundTask&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1') → [DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DGeometrySourceUpdateTask](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.postgresqlbuilding2dgeometrysourceupdatetask 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DGeometrySourceUpdateTask') → UIPostgreSQLBuilding2DGeometrySourceUpdateTask
+
+Implements [IGISPostgreSQLUIObject](DiGi.GIS.PostgreSQL.UI.Interfaces.md#DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject 'DiGi\.GIS\.PostgreSQL\.UI\.Interfaces\.IGISPostgreSQLUIObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLBuilding2DGeometrySourceUpdateTask.UIPostgreSQLBuilding2DGeometrySourceUpdateTask(DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager)'></a>
+
+## UIPostgreSQLBuilding2DGeometrySourceUpdateTask\(GISPostgreSQLConverterManager\) Constructor
+
+Initializes a new instance of the [UIPostgreSQLBuilding2DGeometrySourceUpdateTask](DiGi.GIS.PostgreSQL.UI.Classes.md#DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLBuilding2DGeometrySourceUpdateTask 'DiGi\.GIS\.PostgreSQL\.UI\.Classes\.UIPostgreSQLBuilding2DGeometrySourceUpdateTask') class\.
+
+```csharp
+public UIPostgreSQLBuilding2DGeometrySourceUpdateTask(DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager? gISPostgreSQLConverterManager);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLBuilding2DGeometrySourceUpdateTask.UIPostgreSQLBuilding2DGeometrySourceUpdateTask(DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager).gISPostgreSQLConverterManager'></a>
+
+`gISPostgreSQLConverterManager` [DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.gispostgresqlconvertermanager 'DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager')
+
+The manager supplying the converters of the database written\.
+
 <a name='DiGi.GIS.PostgreSQL.UI.Classes.UIPostgreSQLBuilding2DRefreshTask'></a>
 
 ## UIPostgreSQLBuilding2DRefreshTask Class
