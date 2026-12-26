@@ -92,12 +92,17 @@ namespace DiGi.GIS.PostgreSQL.UI.Windows
         {
             if (Mode == Mode.Client)
             {
-                TabItem_Server.Visibility = Visibility.Hidden;
+                TabItem_Server.Visibility = Visibility.Collapsed;
             }
 
-            // The page reads nothing until it is shown; without an operator key it only says how to set one up.
+            // The page reads nothing until it is shown. It is an operator page, so a machine without an operator key does not show it.
             HttpClient? httpClient = Create.HttpClient_NodeAdmin(Create.NodeAdminClientConfigurationFile());
             NodeAdminControl_Node.SetHttpClient(httpClient);
+            if (httpClient is null)
+            {
+                TabItem_Node.Visibility = Visibility.Collapsed;
+            }
+
             Closed += (x, y) => httpClient?.Dispose();
         }
     }
