@@ -83,5 +83,10 @@
 		<Reference Include="DiGi.PRG.Geometry">
 			<HintPath>..\..\DiGi.PRG\bin\DiGi.PRG.Geometry.dll</HintPath>
 		</Reference>
+		<!-- DiGi.Node: the same, for the "DiGi Node" page of the .UI project (DiGi.GIS.PostgreSQL.UI#81); without it the
+		     main window fails to open. -->
+		<Reference Include="DiGi.Node">
+			<HintPath>..\..\DiGi.Node\bin\DiGi.Node.dll</HintPath>
+		</Reference>
 	</ItemGroup>
 </Project>
