@@ -13,6 +13,7 @@ namespace DiGi.GIS.PostgreSQL.UI.Classes
     /// <summary>
     /// A solar radiation solve run on this machine through the GIS Web API and scoped from the user interface (DiGi.GIS.PostgreSQL.UI#48): the county parts, radii, ceilings, tile, batch and timeout settings are asked for through the same <see cref="PostgreSQLBuildingSolarRadiationSolveOptionsWindow"/> the server row uses, then a user signs in through <see cref="UserSignInWindow"/>, and only then is the run handed to <see cref="WebAPIBuildingSolarRadiationSolveTask"/>.
     /// <para>The password goes from the window straight into one sign-in request on this thread and is not kept; the token lives on the task for the run and is renewed by it. A refused sign-in ends the run with nothing solved. The email of a successful sign-in is remembered for this Windows user (<see cref="Modify.WriteLastUserEmail"/>) and fills the window of the next run (<see cref="Query.LastUserEmail"/>).</para>
+    /// <para>An account that may not write shared data gets <see cref="Query.SharedDataWriterMessage"/> after signing in and the run ends as canceled with nothing solved, since every write of it would be refused (DiGi.GIS.PostgreSQL.UI#87). The same holds when the value cannot be read. A switch turned off during a run stops the next write, which fails that county part.</para>
     /// </summary>
     public class UIWebAPIBuildingSolarRadiationSolveTask : WebAPIBuildingSolarRadiationSolveTask, IGISPostgreSQLUIObject
     {
@@ -90,17 +91,21 @@ namespace DiGi.GIS.PostgreSQL.UI.Classes
             // Remembered only once the sign-in succeeded, so a mistyped email never replaces one that works.
             Modify.WriteLastUserEmail(email);
 
-            // A statement before the start, not a refusal: an account without the switch still computes and still
-            // sees its results, which are kept as a private workflow output for 90 days instead of being stored.
-            // Asked now because only a signed-in account carries a token to ask the route with, and fail-closed -
-            // a route that could not be answered is read as "may not store", never as a yes.
+            // Kept from here on, so a run refused below does not ask for the same scope to be typed again.
+            PostgreSQLBuildingSolarRadiationSolveOptions = postgreSQLBuildingSolarRadiationSolveOptions;
+
+            // The only output of this run is the stored row, and the route refuses the write of an account without
+            // the switch (DiGi.GIS.WebAPI#114), so such a run is not started. Asked now because only a signed-in
+            // account carries a token to ask the route with, and fail-closed - a route that could not be answered
+            // is read as "may not store", never as a yes.
             if (!await gISWebAPIManager.SharedDataWriterAsync(tokenString, cancellationToken))
             {
-                Serilog.Modify.Log("{Type}: {Email} may not store the result in the shared table - the statement was shown before the start", nameof(UIWebAPIBuildingSolarRadiationSolveTask), email ?? string.Empty);
+                Serilog.Modify.Log("{Type}: {Email} may not store results in the shared table - nothing was solved", nameof(UIWebAPIBuildingSolarRadiationSolveTask), email ?? string.Empty);
                 application.Dispatcher.Invoke(() => System.Windows.MessageBox.Show(Query.SharedDataWriterMessage(email), "May write shared data", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information));
+                CancelRun();
+                return false;
             }
 
-            PostgreSQLBuildingSolarRadiationSolveOptions = postgreSQLBuildingSolarRadiationSolveOptions;
             TokenString = tokenString;
 
             try

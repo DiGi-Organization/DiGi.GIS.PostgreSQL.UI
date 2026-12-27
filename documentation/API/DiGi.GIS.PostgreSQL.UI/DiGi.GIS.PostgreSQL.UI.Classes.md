@@ -4587,6 +4587,8 @@ A solar radiation solve run on this machine through the GIS Web API and scoped f
 
 The password goes from the window straight into one sign-in request on this thread and is not kept; the token lives on the task for the run and is renewed by it. A refused sign-in ends the run with nothing solved. The email of a successful sign-in is remembered for this Windows user ([WriteLastUserEmail\(string, string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Modify.WriteLastUserEmail(string,string) 'DiGi\.GIS\.PostgreSQL\.UI\.Modify\.WriteLastUserEmail\(string, string\)')) and fills the window of the next run ([LastUserEmail\(string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.LastUserEmail(string) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.LastUserEmail\(string\)')).
 
+An account that may not write shared data gets [SharedDataWriterMessage\(string\)](DiGi.GIS.PostgreSQL.UI.md#DiGi.GIS.PostgreSQL.UI.Query.SharedDataWriterMessage(string) 'DiGi\.GIS\.PostgreSQL\.UI\.Query\.SharedDataWriterMessage\(string\)') after signing in and the run ends as canceled with nothing solved, since every write of it would be refused (DiGi.GIS.PostgreSQL.UI#87). The same holds when the value cannot be read. A switch turned off during a run stops the next write, which fails that county part.
+
 ```csharp
 public class UIWebAPIBuildingSolarRadiationSolveTask : DiGi.GIS.PostgreSQL.UI.Classes.WebAPIBuildingSolarRadiationSolveTask, DiGi.GIS.PostgreSQL.UI.Interfaces.IGISPostgreSQLUIObject
 ```
