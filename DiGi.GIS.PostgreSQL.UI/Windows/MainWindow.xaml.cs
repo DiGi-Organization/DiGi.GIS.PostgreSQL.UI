@@ -5,7 +5,6 @@ using DiGi.UI.WPF.Interfaces;
 using DiGi.User.PostgreSQL.Classes;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Net.Http;
 using System.Windows;
 
 namespace DiGi.GIS.PostgreSQL.UI.Windows
@@ -94,16 +93,6 @@ namespace DiGi.GIS.PostgreSQL.UI.Windows
             {
                 TabItem_Server.Visibility = Visibility.Collapsed;
             }
-
-            // The page reads nothing until it is shown. It is an operator page, so a machine without an operator key does not show it.
-            HttpClient? httpClient = Create.HttpClient_NodeAdmin(Create.NodeAdminClientConfigurationFile());
-            NodeAdminControl_Node.SetHttpClient(httpClient);
-            if (httpClient is null)
-            {
-                TabItem_Node.Visibility = Visibility.Collapsed;
-            }
-
-            Closed += (x, y) => httpClient?.Dispose();
         }
     }
 }
